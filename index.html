@@ -297,6 +297,7 @@
       <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">📋 امروز و تسک‌ها</button>
       <button class="nav-btn" data-tab="habits" onclick="switchTab('habits')">🔥 عادت‌ها و تمرکز</button>
       <button class="nav-btn" data-tab="vault" onclick="switchTab('vault')">📸 گالری دروس</button>
+      <button class="nav-btn" data-tab="notes" onclick="switchTab('notes')">📝 یادداشت و ژورنال</button>
       <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')">📊 مالی و هیت‌مپ</button>
       <div class="sidebar-footer">
         <button class="btn btn-ghost" onclick="openManageModal('classes')">🗂️ مدیریت برنامه و دروس</button>
@@ -488,6 +489,52 @@
           <div id="filesListContainer" class="item-list" style="display:none;"></div>
         </div>
       </section>
+      <!-- TAB 5: QUICK NOTES & DAILY JOURNAL -->
+      <section id="tab-notes" class="tab-view">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">📝 یادداشت سریع، ژورنال روزانه و نکات درسی</div>
+            <span class="badge b-cyan" id="notesCountBadge">0 یادداشت</span>
+          </div>
+          <div class="form-row">
+            <select id="noteType">
+              <option value="daily">📅 ژورنال و بازنگری روزانه</option>
+              <option value="study">📚 نکته درسی (قابل مرور با فاصله)</option>
+              <option value="idea">💡 ایده و یادداشت سریع</option>
+            </select>
+            <select id="noteTag"></select>
+            <select id="noteEnergy" title="سطح انرژی و تمرکز">
+              <option value="5">⚡ انرژی ۵ (عالی)</option>
+              <option value="4" selected>🔋 انرژی ۴ (خوب)</option>
+              <option value="3">🟡 انرژی ۳ (متوسط)</option>
+              <option value="2">🟠 انرژی ۲ (خسته)</option>
+              <option value="1">🔴 انرژی ۱ (فرسوده)</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <input id="noteTitle" class="grow" placeholder="تیتر کوتاه (مثلاً: نکته مهم فصل ۳ دینامیک یا وضعیت تمرکز امروز)" />
+          </div>
+          <div class="form-row">
+            <textarea id="noteContent" placeholder="متن یادداشت، مانع اصلی امروز یا خلاصه مفهومی که یاد گرفتی..." style="width:100%; min-height:84px; resize:vertical; background:rgba(7,11,20,.85); border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:10px; font-family:inherit; font-size:13px; outline:none;"></textarea>
+          </div>
+          <div class="form-row" style="justify-content:flex-end;">
+            <button class="btn btn-primary" onclick="addNote()">💾 ثبت یادداشت</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="form-row">
+            <input id="noteSearch" class="grow" placeholder="🔍 جستجو در متن، عنوان یا تگ یادداشت‌ها..." oninput="renderNotes()" />
+          </div>
+          <div class="pill-row">
+            <button class="pill active" onclick="setNoteFilter('all', this)">همه</button>
+            <button class="pill" onclick="setNoteFilter('daily', this)">📅 ژورنال روزانه</button>
+            <button class="pill" onclick="setNoteFilter('study', this)">📚 نکات درسی</button>
+            <button class="pill" onclick="setNoteFilter('idea', this)">💡 ایده‌ها</button>
+          </div>
+          <div id="notesListContainer" class="item-list"></div>
+        </div>
+      </section>
       <!-- TAB 4: FINANCE & HEATMAP -->
       <section id="tab-finance" class="tab-view">
         <div class="grid-3" style="margin-bottom:18px;">
@@ -544,6 +591,7 @@
     <button class="bnav-btn active" data-tab="today" onclick="switchTab('today')"><span class="ico">📋</span>امروز</button>
     <button class="bnav-btn" data-tab="habits" onclick="switchTab('habits')"><span class="ico">🔥</span>تمرکز</button>
     <button class="bnav-btn" data-tab="vault" onclick="switchTab('vault')"><span class="ico">📸</span>گالری</button>
+    <button class="bnav-btn" data-tab="notes" onclick="switchTab('notes')"><span class="ico">📝</span>یادداشت</button>
     <button class="bnav-btn" data-tab="finance" onclick="switchTab('finance')"><span class="ico">📊</span>تحلیل</button>
   </nav>
 
@@ -775,7 +823,8 @@
         { id: 'ex_7', name: 'مقاومت مصالح 1', date: '1405/10/30', updatedAt: 1, deleted: false }
       ],
       photoIndex: [],
-      files: []
+      files: [],
+      notes: []
     };
 
     function normalizeHabitLogs(rawLogs) {
@@ -811,6 +860,7 @@
       merged.timeBlocks = ensureIds(merged.timeBlocks, 'blk');
       merged.photoIndex = ensureIds(merged.photoIndex, 'img');
       merged.files = ensureIds(merged.files, 'doc');
+      merged.notes = ensureIds(merged.notes, 'nt');
       merged.habitLogs = normalizeHabitLogs(merged.habitLogs);
       return merged;
     }
@@ -930,7 +980,7 @@
     function initCourseSelects() {
       const tags = getActiveTags();
       const opts = tags.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
-      ['pomoCourse', 'photoTag', 'sharedPhotoTag', 'fileTag'].forEach(id => {
+      ['pomoCourse', 'photoTag', 'sharedPhotoTag', 'fileTag', 'noteTag'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = opts;
       });
@@ -1496,7 +1546,129 @@
       if (idx) { idx.deleted = true; idx.updatedAt = Date.now(); }
       await saveState(); closePhotoModal(); renderVault(); showToast('تصویر حذف شد');
     }
+/* ========= 7.5. QUICK NOTES, JOURNAL & SPACED REPETITION ========= */
+    let noteFilter = 'all';
 
+    function setNoteFilter(f, btn) {
+      noteFilter = f;
+      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderNotes();
+    }
+
+    async function addNote() {
+      const titleEl = document.getElementById('noteTitle');
+      const contentEl = document.getElementById('noteContent');
+      const title = titleEl.value.trim();
+      const content = contentEl.value.trim();
+      if (!title && !content) return showToast('عنوان یا متن یادداشت را وارد کن');
+
+      if (!state.notes) state.notes = [];
+      state.notes.unshift({
+        id: 'nt_' + uid(),
+        type: document.getElementById('noteType').value,
+        tag: document.getElementById('noteTag').value || 'شخصی و عمومی',
+        energy: Number(document.getElementById('noteEnergy').value) || 4,
+        title: title || content.slice(0, 38) + (content.length > 38 ? '...' : ''),
+        content: content || title,
+        date: getShamsiString(),
+        pinned: false,
+        spacedScheduled: false,
+        updatedAt: Date.now(),
+        deleted: false
+      });
+      titleEl.value = '';
+      contentEl.value = '';
+      await saveState();
+      renderNotes();
+      showToast('📝 یادداشت ثبت شد');
+    }
+
+    async function togglePinNote(id) {
+      const n = (state.notes || []).find(x => x.id === id);
+      if (!n) return;
+      n.pinned = !n.pinned;
+      n.updatedAt = Date.now();
+      await saveState();
+      renderNotes();
+    }
+
+    async function deleteNote(id) {
+      const n = (state.notes || []).find(x => x.id === id);
+      if (!n) return;
+      n.deleted = true;
+      n.updatedAt = Date.now();
+      await saveState();
+      renderNotes();
+      showToast('یادداشت حذف شد');
+    }
+
+    async function scheduleSpacedRepetition(id) {
+      const n = (state.notes || []).find(x => x.id === id);
+      if (!n) return;
+      const intervals = [1, 3, 7];
+      intervals.forEach(days => {
+        const targetDate = getShamsiString(new Date(Date.now() + days * 86400000));
+        state.tasks.unshift({
+          id: uid(),
+          title: `🧠 مرور علمی (روز +${days}): ${n.title} [${n.tag}]`,
+          date: targetDate,
+          category: 'دانشگاه',
+          priority: days === 1 ? 'high' : 'med',
+          done: false,
+          updatedAt: Date.now(),
+          deleted: false
+        });
+      });
+      n.spacedScheduled = true;
+      n.updatedAt = Date.now();
+      await saveState();
+      renderTasks();
+      renderNotes();
+      showToast('🧠 ۳ جلسه مرور (+۱، +۳ و +۷ روز بعد) در تسک‌ها زمان‌بندی شد');
+    }
+
+    function renderNotes() {
+      const q = (document.getElementById('noteSearch')?.value || '').trim().toLowerCase();
+      const active = (state.notes || []).filter(n => !n.deleted);
+      const badge = document.getElementById('notesCountBadge');
+      if (badge) badge.textContent = `${active.length} یادداشت`;
+
+      let list = noteFilter === 'all' ? active : active.filter(n => n.type === noteFilter);
+      if (q) list = list.filter(n => (n.title + ' ' + n.content + ' ' + n.tag + ' ' + n.date).toLowerCase().includes(q));
+      list.sort((a, b) => (Boolean(b.pinned) - Boolean(a.pinned)) || ((b.updatedAt || 0) - (a.updatedAt || 0)));
+
+      const typeLabel = { daily: '📅 ژورنال', study: '📚 درسی', idea: '💡 ایده' };
+      const box = document.getElementById('notesListContainer');
+      if (!box) return;
+      box.innerHTML = list.map(n => {
+        const srBtn = n.type === 'study'
+          ? (n.spacedScheduled
+              ? `<span class="badge b-low">✅ مرور زمان‌بندی شد</span>`
+              : `<button class="btn btn-sm" onclick="scheduleSpacedRepetition('${n.id}')" title="ساخت خودکار ۳ تسک مرور در روزهای ۱، ۳ و ۷ آینده">🧠 مرور +۱/+۳/+۷</button>`)
+          : '';
+        return `
+          <div class="item-row" style="flex-direction:column; align-items:stretch; gap:8px; ${n.pinned ? 'border-color:var(--cyan);' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+              <div>
+                <div class="item-title">${n.pinned ? '📌 ' : ''}${escapeHTML(n.title)}</div>
+                <div class="item-meta">
+                  <span class="badge b-cyan">${typeLabel[n.type] || '📝 یادداشت'}</span>
+                  <span>🏷️ ${escapeHTML(n.tag)}</span>
+                  <span>📅 ${n.date || '-'}</span>
+                  <span>⚡ انرژی: ${n.energy || 4}/5</span>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                ${srBtn}
+                <button class="btn btn-ghost btn-sm" onclick="togglePinNote('${n.id}')" title="سنجاق کردن">${n.pinned ? '📌' : '📍'}</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteNote('${n.id}')">✕</button>
+              </div>
+            </div>
+            <div style="font-size:13px; color:var(--text); white-space:pre-wrap; padding-top:4px; border-top:1px solid rgba(148,163,184,.1);">${escapeHTML(n.content)}</div>
+          </div>`;
+      }).join('') || `<div class="item-row"><div class="item-meta">هنوز یادداشتی ثبت نشده است.</div></div>`;
+    }
     /* ========= 8. FINANCE & 84-DAY HEATMAP ========= */
     async function addFinance() {
       const titleEl = document.getElementById('finTitle'), amtEl = document.getElementById('finAmount');
@@ -1728,7 +1900,7 @@
           const json = await getRes.json();
           sha = json.sha;
           const remote = migrateState(JSON.parse(fromBase64UTF8(json.content)));
-          ['tasks', 'habits', 'pomodoros', 'finance', 'classes', 'exams', 'courseTags', 'timeBlocks', 'photoIndex', 'files'].forEach(k => {
+          ['tasks', 'habits', 'pomodoros', 'finance', 'classes', 'exams', 'courseTags', 'timeBlocks', 'photoIndex', 'files', 'notes'].forEach(k => {
             state[k] = mergeById(state[k], remote[k]);
           });
           state.habitLogs = mergeHabitLogs(state.habitLogs, remote.habitLogs);
@@ -1810,7 +1982,7 @@
 
     function renderAll() {
       renderHeader(); renderClasses(); renderExams(); renderTasks();
-      renderHabits(); renderPomodoros(); renderVault(); renderFinance(); renderCharts();
+      renderHabits(); renderPomodoros(); renderVault(); renderNotes(); renderFinance(); renderCharts();
     }
 
     /* ========= 11. BOOTSTRAP ========= */
