@@ -560,6 +560,7 @@
         <div class="form-row">
           <input id="mExamName" class="grow" placeholder="نام درس یا کوییز" />
           <input id="mExamDate" style="width:115px; direction:ltr;" placeholder="1405/10/19" />
+          <input id="mExamTarget" type="number" min="1" style="width:88px; direction:ltr;" placeholder="ساعت هدف" value="20" title="ساعت هدف مطالعه" />
           <button class="btn btn-primary btn-sm" onclick="addExamItem()">+ افزودن</button>
         </div>
         <div id="manageExamsList" class="item-list"></div>
@@ -966,12 +967,78 @@
 
     function renderExams() {
       const activeExams = state.exams.filter(e => !e.deleted).sort((a, b) => daysUntilShamsi(a.date) - daysUntilShamsi(b.date));
-      document.getElementById('examsContainer').innerHTML = activeExams.map(ex => {
+      const activePomos = state.pomodoros.filter(p => !p.deleted);
+      const box = document.getElementById('examsContainer');
+      if (!activeExams.length) {
+        box.innerHTML = `<div class="item-meta">امتحانی ثبت نشده است.</div>`;
+        return;
+      }
+
+      let totalDailyHrs = 0;
+      const cardsHtml = activeExams.map(ex => {
         const d = daysUntilShamsi(ex.date);
-        const col = d <= 14 ? 'var(--red)' : d <= 30 ? 'var(--amber)' : 'var(--cyan)';
+        const targetHrs = Math.max(1, Number(ex.targetHours) || 20);
+        const exName = ex.name.trim();
+        const studiedMins = activePomos
+          .filter(p => {
+            const c = String(p.course || '').trim();
+            return c === exName || (exName.length >= 3 && (c.includes(exName) || exName.includes(c)));
+          })
+          .reduce((s, p) => s + (Number(p.minutes) || 25), 0);
+
+        const studiedHrs = studiedMins / 60;
+        const remHrs = Math.max(0, targetHrs - studiedHrs);
+        const pct = Math.min(100, Math.round((studiedHrs / targetHrs) * 100));
+
+        let dailyPomos = 0;
+        let quotaText = '';
+        if (d < 0) {
+          quotaText = 'برگزار شده';
+        } else if (remHrs <= 0.05) {
+          quotaText = '✅ هدف مطالعه تکمیل شد';
+        } else if (d === 0) {
+          dailyPomos = Math.ceil((remHrs * 60) / 25);
+          totalDailyHrs += remHrs;
+          quotaText = `🔥 مرور نهایی: ${dailyPomos} پومودورو`;
+        } else {
+          const dailyHrs = remHrs / d;
+          totalDailyHrs += dailyHrs;
+          dailyPomos = (dailyHrs * 60) / 25;
+          quotaText = `🎯 سهمیه: ${dailyPomos.toFixed(1)} پومودورو/روز`;
+        }
+
+        const col = remHrs <= 0.05 ? 'var(--green)' : (d <= 14 || dailyPomos >= 2.5 ? 'var(--red)' : (d <= 30 || dailyPomos >= 1.2 ? 'var(--amber)' : 'var(--cyan)'));
         const label = d > 0 ? `${d} روز مانده` : (d === 0 ? 'امروز!' : 'برگزار شده');
-        return `<div class="exam-card"><div class="exam-days" style="color:${col}">${label}</div><div class="exam-name">${escapeHTML(ex.name)}</div><div class="exam-date">📅 ${ex.date}</div></div>`;
-      }).join('') || `<div class="item-meta">امتحانی ثبت نشده است.</div>`;
+
+        return `
+          <div class="exam-card" style="cursor:pointer;" onclick="startExamStudy('${escapeHTML(ex.name)}')" title="کلیک برای شروع پومودورو این درس">
+            <div class="exam-days" style="color:${col}">${label}</div>
+            <div class="exam-name">${escapeHTML(ex.name)}</div>
+            <div class="exam-date">📅 ${ex.date}</div>
+            <div style="font-size:11px; color:var(--text); margin-top:4px;">${quotaText}</div>
+            <div class="progress-bar" style="height:5px; margin-top:4px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+            <div style="font-size:10.5px; color:var(--muted); margin-top:2px;">${studiedHrs.toFixed(1)} از ${targetHrs} ساعت (${pct}%)</div>
+          </div>`;
+      }).join('');
+
+      const totalTodayPomos = Math.ceil((totalDailyHrs * 60) / 25);
+      const summaryBanner = `
+        <div class="time-summary" style="grid-column:1 / -1; margin-bottom:2px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <span>🎯 مجموع سهمیه امروز برای کل امتحانات: <strong style="color:var(--cyan);">${totalTodayPomos} پومودورو</strong> (${totalDailyHrs.toFixed(1)} ساعت مطالعه)</span>
+          <span style="font-size:11px; color:var(--muted);">روی هر کارت بزن تا تایمر همان درس باز شود</span>
+        </div>`;
+
+      box.innerHTML = summaryBanner + cardsHtml;
+    }
+
+    function startExamStudy(courseName) {
+      const sel = document.getElementById('pomoCourse');
+      if (sel) {
+        const match = Array.from(sel.options).find(o => o.value === courseName || o.value.includes(courseName) || courseName.includes(o.value));
+        if (match) sel.value = match.value;
+      }
+      switchTab('habits');
+      showToast(`⏱️ تایمر آماده مطالعه «${courseName}»`);
     }
 
     function setTaskFilter(f, btn) {
@@ -1155,6 +1222,7 @@
       state.pomodoros.unshift({ id: uid(), date: getShamsiString(), course, minutes: mins, updatedAt: Date.now(), deleted: false });
       await saveState();
       renderPomodoros();
+      renderExams();
       showToast(`⏱️ ${mins} دقیقه برای «${course}» ثبت شد`);
     }
     async function deletePomo(id) {
@@ -1162,6 +1230,7 @@
       if (p) { p.deleted = true; p.updatedAt = Date.now(); }
       await saveState();
       renderPomodoros();
+      renderExams();
     }
     function renderPomodoros() {
       const today = getShamsiString();
@@ -1399,19 +1468,15 @@
       renderManageLists();
     }
     function renderManageLists() {
-      document.getElementById('manageClassesList').innerHTML = state.classes.filter(c => !c.deleted).map(c => `
-        <div class="item-row"><div><div class="item-title">${escapeHTML(c.name)}</div><div class="item-meta">${c.day} | ${escapeHTML(c.time)}</div></div>
-        <button class="btn btn-danger btn-sm" onclick="removeItem('classes','${c.id}')">✕</button></div>`).join('');
       document.getElementById('manageExamsList').innerHTML = state.exams.filter(e => !e.deleted).map(e => `
-        <div class="item-row"><div><div class="item-title">${escapeHTML(e.name)}</div><div class="item-meta">📅 ${e.date}</div></div>
-        <button class="btn btn-danger btn-sm" onclick="removeItem('exams','${e.id}')">✕</button></div>`).join('');
-      document.getElementById('manageBlocksList').innerHTML = state.timeBlocks.filter(b => !b.deleted).map(b => `
-        <div class="item-row"><div><div class="item-title">${escapeHTML(b.label)}</div><div class="item-meta">⏰ ${b.start} تا ${b.end}</div></div>
-        <button class="btn btn-danger btn-sm" onclick="removeItem('timeBlocks','${b.id}')">✕</button></div>`).join('');
-      document.getElementById('manageTagsList').innerHTML = state.courseTags.filter(t => !t.deleted).map(t => `
-        <div class="item-row"><div class="item-title">🏷️ ${escapeHTML(t.name)}</div>
-        <button class="btn btn-danger btn-sm" onclick="removeItem('courseTags','${t.id}')">✕</button></div>`).join('');
-    }
+        <div class="item-row">
+          <div><div class="item-title">${escapeHTML(e.name)}</div><div class="item-meta">📅 ${e.date}</div></div>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" min="1" value="${e.targetHours || 20}" style="width:68px; padding:5px 7px; direction:ltr; text-align:center;" title="ساعت هدف مطالعه" onchange="updateExamTarget('${e.id}', this.value)" />
+            <span style="font-size:11px; color:var(--muted);">ساعت</span>
+            <button class="btn btn-danger btn-sm" onclick="removeItem('exams','${e.id}')">✕</button>
+          </div>
+        </div>`).join('');
     async function addClassItem() {
       const name = document.getElementById('mClassName').value.trim(); if (!name) return;
       state.classes.push({
