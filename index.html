@@ -427,43 +427,67 @@
       </section>
 
       <!-- TAB 3: COURSE PHOTO VAULT -->
+      <!-- TAB 3: COURSE PHOTO & FILE VAULT -->
       <section id="tab-vault" class="tab-view">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📸 گالری هوشمند دروس (فشرده‌سازی خودکار)</div>
+            <div class="card-title">📂 گالری تصاویر و جزوه‌های دروس</div>
             <button class="btn btn-ghost btn-sm" onclick="openManageModal('tags')">🏷️ مدیریت تگ‌ها</button>
           </div>
 
-          <!-- Android Shared Image Catcher -->
-          <div id="sharedPhotoBanner" class="shared-banner">
-            <img id="sharedPreviewImg" alt="shared" />
-            <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
-              <div style="font-size:13px; font-weight:700; color:var(--cyan);">📲 تصویر اشتراک‌گذاری‌شده آماده ذخیره است:</div>
-              <div class="form-row" style="margin:0;">
-                <select id="sharedPhotoTag"></select>
-                <input id="sharedPhotoTitle" class="grow" placeholder="عنوان عکس..." />
-                <button class="btn btn-primary btn-sm" onclick="confirmSharedPhoto()">💾 ذخیره</button>
-                <button class="btn btn-ghost btn-sm" onclick="cancelSharedPhoto()">لغو</button>
+          <div class="pill-row">
+            <button class="pill active" id="btnVaultPhotos" onclick="switchVaultMode('photos')">📸 تصاویر (<span id="vaultPhotoCount">0</span>)</button>
+            <button class="pill" id="btnVaultFiles" onclick="switchVaultMode('files')">📄 فایل‌ها و PDF (<span id="vaultFileCount">0</span>)</button>
+          </div>
+
+          <!-- Photos Mode Controls -->
+          <div id="vaultPhotosPane">
+            <div id="sharedPhotoBanner" class="shared-banner">
+              <img id="sharedPreviewImg" alt="shared" />
+              <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
+                <div style="font-size:13px; font-weight:700; color:var(--cyan);">📲 تصویر اشتراک‌گذاری‌شده آماده ذخیره است:</div>
+                <div class="form-row" style="margin:0;">
+                  <select id="sharedPhotoTag"></select>
+                  <input id="sharedPhotoTitle" class="grow" placeholder="عنوان عکس..." />
+                  <button class="btn btn-primary btn-sm" onclick="confirmSharedPhoto()">💾 ذخیره</button>
+                  <button class="btn btn-ghost btn-sm" onclick="cancelSharedPhoto()">لغو</button>
+                </div>
               </div>
+            </div>
+
+            <div class="form-row">
+              <select id="photoTag"></select>
+              <input id="photoTitleInput" class="grow" placeholder="توضیح عکس (مثلاً: تمرین فصل ۴)" />
+              <label class="btn btn-primary" style="cursor:pointer;">
+                📷 انتخاب / دوربین
+                <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
+              </label>
+            </div>
+          </div>
+
+          <!-- Files / PDF Mode Controls -->
+          <div id="vaultFilesPane" style="display:none;">
+            <div class="time-summary" style="margin-bottom:10px;">
+              💡 برای بایگانی خودکار PDF یا فایل Word، کافی است آن را به ربات تلگرام فوروارد کنی تا در گوگل درایو ذخیره و اینجا اضافه شود؛ یا لینک آن را دستی پایین ثبت کن.
+            </div>
+            <div class="form-row">
+              <select id="fileTag"></select>
+              <input id="fileTitleInput" class="grow" placeholder="نام جزوه یا فایل (مثلاً: جزوه کامل فصل ۲)" />
+            </div>
+            <div class="form-row">
+              <input id="fileUrlInput" class="grow" style="direction:ltr;" placeholder="https://drive.google.com/..." />
+              <button class="btn btn-primary" onclick="addManualFile()">+ ثبت فایل</button>
             </div>
           </div>
 
           <div class="form-row">
-            <select id="photoTag"></select>
-            <input id="photoTitleInput" class="grow" placeholder="توضیح عکس (مثلاً: تمرین فصل ۴)" />
-            <label class="btn btn-primary" style="cursor:pointer;">
-              📷 انتخاب / دوربین
-              <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
-            </label>
-          </div>
-          <div class="form-row">
-            <input id="vaultSearch" class="grow" placeholder="🔍 جستجو در عنوان یا تاریخ عکس‌ها..." oninput="renderVault()" />
+            <input id="vaultSearch" class="grow" placeholder="🔍 جستجو در عنوان، تگ یا تاریخ..." oninput="renderVault()" />
           </div>
           <div id="vaultTagFilter" class="pill-row"></div>
           <div id="photoGalleryGrid" class="photo-grid"></div>
+          <div id="filesListContainer" class="item-list" style="display:none;"></div>
         </div>
       </section>
-
       <!-- TAB 4: FINANCE & HEATMAP -->
       <section id="tab-finance" class="tab-view">
         <div class="grid-3" style="margin-bottom:18px;">
@@ -750,7 +774,8 @@
         { id: 'ex_6', name: 'محاسبات عددی', date: '1405/10/30', updatedAt: 1, deleted: false },
         { id: 'ex_7', name: 'مقاومت مصالح 1', date: '1405/10/30', updatedAt: 1, deleted: false }
       ],
-      photoIndex: []
+      photoIndex: [],
+      files: []
     };
 
     function normalizeHabitLogs(rawLogs) {
@@ -785,6 +810,7 @@
       merged.courseTags = ensureIds(merged.courseTags, 'tag');
       merged.timeBlocks = ensureIds(merged.timeBlocks, 'blk');
       merged.photoIndex = ensureIds(merged.photoIndex, 'img');
+      merged.files = ensureIds(merged.files, 'doc');
       merged.habitLogs = normalizeHabitLogs(merged.habitLogs);
       return merged;
     }
@@ -904,7 +930,7 @@
     function initCourseSelects() {
       const tags = getActiveTags();
       const opts = tags.map(t => `<option value="${escapeHTML(t)}">${escapeHTML(t)}</option>`).join('');
-      ['pomoCourse', 'photoTag', 'sharedPhotoTag'].forEach(id => {
+      ['pomoCourse', 'photoTag', 'sharedPhotoTag', 'fileTag'].forEach(id => {
         const el = document.getElementById(id);
         if (el) el.innerHTML = opts;
       });
@@ -1333,25 +1359,117 @@
       document.getElementById('sharedPhotoBanner').classList.remove('show');
     }
 
+    let vaultMode = 'photos';
+
+    function switchVaultMode(mode) {
+      vaultMode = mode;
+      document.getElementById('btnVaultPhotos').classList.toggle('active', mode === 'photos');
+      document.getElementById('btnVaultFiles').classList.toggle('active', mode === 'files');
+      document.getElementById('vaultPhotosPane').style.display = mode === 'photos' ? 'block' : 'none';
+      document.getElementById('vaultFilesPane').style.display = mode === 'files' ? 'block' : 'none';
+      document.getElementById('photoGalleryGrid').style.display = mode === 'photos' ? 'grid' : 'none';
+      document.getElementById('filesListContainer').style.display = mode === 'files' ? 'flex' : 'none';
+      renderVault();
+    }
+
     function renderVault() {
       const q = (document.getElementById('vaultSearch')?.value || '').trim().toLowerCase();
+      const activeFiles = (state.files || []).filter(f => !f.deleted);
+      const pCntEl = document.getElementById('vaultPhotoCount');
+      const fCntEl = document.getElementById('vaultFileCount');
+      if (pCntEl) pCntEl.textContent = localPhotos.length;
+      if (fCntEl) fCntEl.textContent = activeFiles.length;
+
       const tags = ['همه', ...getActiveTags()];
+      const sourceForCounts = vaultMode === 'photos' ? localPhotos : activeFiles;
       document.getElementById('vaultTagFilter').innerHTML = tags.map(t => {
-        const cnt = t === 'همه' ? localPhotos.length : localPhotos.filter(p => p.tag === t).length;
+        const cnt = t === 'همه' ? sourceForCounts.length : sourceForCounts.filter(x => x.tag === t).length;
         return `<button class="pill ${activeVaultTag === t ? 'active' : ''}" onclick="setVaultTag('${escapeHTML(t)}')">${escapeHTML(t)} (${cnt})</button>`;
       }).join('');
 
-      let list = activeVaultTag === 'همه' ? localPhotos : localPhotos.filter(p => p.tag === activeVaultTag);
-      if (q) list = list.filter(p => (p.title + ' ' + p.tag + ' ' + p.date).toLowerCase().includes(q));
-      const grid = document.getElementById('photoGalleryGrid');
-      grid.innerHTML = list.map(p => `
-        <div class="photo-card">
-          <img src="${p.dataUrl}" alt="${escapeHTML(p.title)}" onclick="openPhotoModal('${p.id}')" />
-          <div class="photo-info">
-            <div class="photo-title">${escapeHTML(p.title)}</div>
-            <div class="item-meta"><span>🏷️ ${escapeHTML(p.tag)}</span><span>${p.date}</span></div>
-          </div>
-        </div>`).join('') || `<div style="color:var(--muted); font-size:13px; padding:12px;">عکسی در این بخش یافت نشد.</div>`;
+      if (vaultMode === 'photos') {
+        let list = activeVaultTag === 'همه' ? localPhotos : localPhotos.filter(p => p.tag === activeVaultTag);
+        if (q) list = list.filter(p => (p.title + ' ' + p.tag + ' ' + p.date).toLowerCase().includes(q));
+        document.getElementById('photoGalleryGrid').innerHTML = list.map(p => `
+          <div class="photo-card">
+            <img src="${p.dataUrl}" alt="${escapeHTML(p.title)}" onclick="openPhotoModal('${p.id}')" />
+            <div class="photo-info">
+              <div class="photo-title">${escapeHTML(p.title)}</div>
+              <div class="item-meta"><span>🏷️ ${escapeHTML(p.tag)}</span><span>${p.date}</span></div>
+            </div>
+          </div>`).join('') || `<div style="color:var(--muted); font-size:13px; padding:12px;">عکسی در این بخش یافت نشد.</div>`;
+      } else {
+        let flist = activeVaultTag === 'همه' ? activeFiles : activeFiles.filter(f => f.tag === activeVaultTag);
+        if (q) flist = flist.filter(f => (f.title + ' ' + (f.fileName || '') + ' ' + f.tag + ' ' + f.date).toLowerCase().includes(q));
+        document.getElementById('filesListContainer').innerHTML = flist.map(f => {
+          const sizeTxt = f.sizeKb ? (f.sizeKb >= 1024 ? `${(f.sizeKb / 1024).toFixed(1)} MB` : `${f.sizeKb} KB`) : 'لینک';
+          const openBtn = f.driveUrl
+            ? `<a class="btn btn-sm" href="${escapeHTML(f.driveUrl)}" target="_blank" rel="noopener">📂 باز کردن</a>`
+            : `<span class="badge b-med">آرشیو تلگرام</span>`;
+          return `
+            <div class="item-row">
+              <div class="item-left">
+                <div style="min-width:0;">
+                  <div class="item-title">📄 ${escapeHTML(f.title)}</div>
+                  <div class="item-meta">
+                    <span>🏷️ ${escapeHTML(f.tag)}</span>
+                    <span>📅 ${f.date || '-'}</span>
+                    <span>💾 ${sizeTxt}</span>
+                  </div>
+                </div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+                ${openBtn}
+                <button class="btn btn-ghost btn-sm" onclick="convertFileToTask('${f.id}')" title="ثبت به عنوان تسک مطالعه">📌</button>
+                <button class="btn btn-danger btn-sm" onclick="deleteFileItem('${f.id}')">✕</button>
+              </div>
+            </div>`;
+        }).join('') || `<div class="item-row"><div class="item-meta">هنوز فایلی در این بخش ثبت نشده است.</div></div>`;
+      }
+    }
+
+    async function addManualFile() {
+      const titleEl = document.getElementById('fileTitleInput');
+      const urlEl = document.getElementById('fileUrlInput');
+      const title = titleEl.value.trim();
+      let url = urlEl.value.trim();
+      if (!title || !url) return showToast('نام فایل و لینک آن را وارد کن');
+      if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+      if (!state.files) state.files = [];
+      state.files.unshift({
+        id: 'doc_' + uid(),
+        tag: document.getElementById('fileTag').value,
+        title,
+        fileName: title,
+        sizeKb: 0,
+        driveUrl: url,
+        date: getShamsiString(),
+        updatedAt: Date.now(),
+        deleted: false
+      });
+      titleEl.value = ''; urlEl.value = '';
+      await saveState();
+      renderVault();
+      showToast('✅ لینک فایل ثبت شد');
+    }
+
+    async function convertFileToTask(id) {
+      const f = (state.files || []).find(x => x.id === id);
+      if (!f) return;
+      state.tasks.unshift({
+        id: uid(), title: `📄 مطالعه: ${f.title} (${f.tag})`,
+        date: getShamsiString(), category: 'دانشگاه', priority: 'high',
+        done: false, updatedAt: Date.now(), deleted: false
+      });
+      await saveState(); renderTasks(); showToast('به لیست تسک‌ها اضافه شد');
+    }
+
+    async function deleteFileItem(id) {
+      const f = (state.files || []).find(x => x.id === id);
+      if (!f) return;
+      f.deleted = true; f.updatedAt = Date.now();
+      await saveState(); renderVault(); showToast('فایل از فهرست حذف شد');
     }
 
     function setVaultTag(t) { activeVaultTag = t; renderVault(); }
@@ -1610,7 +1728,7 @@
           const json = await getRes.json();
           sha = json.sha;
           const remote = migrateState(JSON.parse(fromBase64UTF8(json.content)));
-          ['tasks', 'habits', 'pomodoros', 'finance', 'classes', 'exams', 'courseTags', 'timeBlocks', 'photoIndex'].forEach(k => {
+          ['tasks', 'habits', 'pomodoros', 'finance', 'classes', 'exams', 'courseTags', 'timeBlocks', 'photoIndex', 'files'].forEach(k => {
             state[k] = mergeById(state[k], remote[k]);
           });
           state.habitLogs = mergeHabitLogs(state.habitLogs, remote.habitLogs);
