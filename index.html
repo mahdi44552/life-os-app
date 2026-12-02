@@ -1467,7 +1467,11 @@
       document.querySelectorAll('[data-mtab]').forEach(b => b.classList.toggle('active', b.dataset.mtab === tab));
       renderManageLists();
     }
-    function renderManageLists() {
+   function renderManageLists() {
+      document.getElementById('manageClassesList').innerHTML = state.classes.filter(c => !c.deleted).map(c => `
+        <div class="item-row"><div><div class="item-title">${escapeHTML(c.name)}</div><div class="item-meta">${c.day} | ${escapeHTML(c.time)}</div></div>
+        <button class="btn btn-danger btn-sm" onclick="removeItem('classes','${c.id}')">✕</button></div>`).join('');
+
       document.getElementById('manageExamsList').innerHTML = state.exams.filter(e => !e.deleted).map(e => `
         <div class="item-row">
           <div><div class="item-title">${escapeHTML(e.name)}</div><div class="item-meta">📅 ${e.date}</div></div>
@@ -1477,6 +1481,16 @@
             <button class="btn btn-danger btn-sm" onclick="removeItem('exams','${e.id}')">✕</button>
           </div>
         </div>`).join('');
+
+      document.getElementById('manageBlocksList').innerHTML = state.timeBlocks.filter(b => !b.deleted).map(b => `
+        <div class="item-row"><div><div class="item-title">${escapeHTML(b.label)}</div><div class="item-meta">⏰ ${b.start} تا ${b.end}</div></div>
+        <button class="btn btn-danger btn-sm" onclick="removeItem('timeBlocks','${b.id}')">✕</button></div>`).join('');
+
+      document.getElementById('manageTagsList').innerHTML = state.courseTags.filter(t => !t.deleted).map(t => `
+        <div class="item-row"><div class="item-title">🏷️ ${escapeHTML(t.name)}</div>
+        <button class="btn btn-danger btn-sm" onclick="removeItem('courseTags','${t.id}')">✕</button></div>`).join('');
+    }
+
     async function addClassItem() {
       const name = document.getElementById('mClassName').value.trim(); if (!name) return;
       state.classes.push({
@@ -1487,12 +1501,22 @@
       document.getElementById('mClassName').value = '';
       await saveState(); renderManageLists(); renderClasses();
     }
+
     async function addExamItem() {
       const name = document.getElementById('mExamName').value.trim(), date = document.getElementById('mExamDate').value.trim();
+      const targetHours = Math.max(1, Number(document.getElementById('mExamTarget').value) || 20);
       if (!name || !date) return;
-      state.exams.push({ id: uid(), name, date, updatedAt: Date.now(), deleted: false });
+      state.exams.push({ id: uid(), name, date, targetHours, updatedAt: Date.now(), deleted: false });
       document.getElementById('mExamName').value = '';
       await saveState(); renderManageLists(); renderExams();
+    }
+
+    async function updateExamTarget(id, val) {
+      const ex = state.exams.find(x => x.id === id);
+      if (!ex) return;
+      ex.targetHours = Math.max(1, Number(val) || 20);
+      ex.updatedAt = Date.now();
+      await saveState(); renderExams();
     }
     async function addTimeBlock() {
       const label = document.getElementById('mBlockLabel').value.trim(); if (!label) return;
