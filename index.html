@@ -336,7 +336,7 @@
             <div id="classesContainer" class="item-list"></div>
           </div>
 
-          <!-- Tasks with Search & Auto-Archive -->
+<!-- Tasks with Search, Deadlines & Auto-Archive -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">✅ مدیریت تسک‌ها</div>
@@ -344,9 +344,10 @@
             </div>
             <div class="form-row">
               <input id="taskTitle" class="grow" placeholder="عنوان تسک یا تمرین جدید..." onkeydown="if(event.key==='Enter') addTask()" />
-              <input id="taskDate" style="width:112px; direction:ltr; text-align:center;" />
             </div>
             <div class="form-row">
+              <input id="taskDate" style="width:138px; direction:ltr; text-align:center;" placeholder="ددلاین (خالی = باز)" title="اگر خالی بماند، تسک بدون ددلاین ثبت می‌شود" />
+              <button class="btn btn-ghost btn-sm" type="button" onclick="setTodayTaskDate()" title="قرار دادن تاریخ امروز">امروز</button>
               <select id="taskCat">
                 <option value="دانشگاه">🎓 دانشگاه</option>
                 <option value="پژوهش">📚 پژوهش</option>
@@ -361,231 +362,17 @@
               <button class="btn btn-primary" onclick="addTask()">+ افزودن</button>
             </div>
             <div class="form-row" style="margin-bottom:8px;">
-              <input id="taskSearch" class="grow" placeholder="🔍 جستجو در تسک‌ها..." oninput="renderTasks()" />
+              <input id="taskSearch" type="search" class="grow" autocomplete="off" readonly onfocus="this.removeAttribute('readonly')" placeholder="🔍 جستجو در تسک‌ها..." oninput="renderTasks()" />
             </div>
             <div class="pill-row">
-              <button class="pill active" onclick="setTaskFilter('open', this)">باز</button>
+              <button class="pill active" onclick="setTaskFilter('open', this)">همه بازها</button>
+              <button class="pill" onclick="setTaskFilter('deadline', this)">⏰ ددلاین‌دار</button>
+              <button class="pill" onclick="setTaskFilter('nodate', this)">♾️ بدون ددلاین</button>
               <button class="pill" onclick="setTaskFilter('done', this)">تکمیل‌شده</button>
               <button class="pill" onclick="setTaskFilter('archive', this)">آرشیو (+۳۰ روز)</button>
-              <button class="pill" onclick="setTaskFilter('all', this)">همه</button>
             </div>
             <div id="tasksContainer" class="item-list"></div>
           </div>
-        </div>
-
-        <!-- Exams -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">⏳ شمارش معکوس امتحانات</div>
-            <button class="btn btn-ghost btn-sm" onclick="openManageModal('exams')">+ ویرایش امتحانات</button>
-          </div>
-          <div id="examsContainer" class="exam-grid"></div>
-        </div>
-      </section>
-
-      <!-- TAB 2: HABITS & POMODORO -->
-      <section id="tab-habits" class="tab-view">
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">🔥 عادت‌های امروز</div>
-              <span class="badge b-low" id="habitProgressBadge">0%</span>
-            </div>
-            <div class="progress-bar" style="margin-bottom:14px;">
-              <div id="habitProgressFill" class="progress-fill" style="width:0%"></div>
-            </div>
-            <div id="habitsContainer" class="item-list" style="margin-bottom:12px;"></div>
-            <div class="form-row">
-              <input id="newHabitInput" class="grow" placeholder="افزودن عادت جدید..." onkeydown="if(event.key==='Enter') addHabit()" />
-              <button class="btn btn-primary btn-sm" onclick="addHabit()">+ افزودن</button>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div class="card-title">⏱️ تایمر کار عمیق (Pomodoro)</div>
-              <span class="badge b-cyan" id="todayPomoBadge">امروز: 0 جلسه</span>
-            </div>
-            <div class="pomo-box">
-              <div class="pill-row" style="justify-content:center;">
-                <button class="pill active" onclick="setPomoMode(25, this)">۲۵ دقیقه</button>
-                <button class="pill" onclick="setPomoMode(50, this)">۵۰ دقیقه</button>
-                <button class="pill" onclick="setPomoMode(5, this)">استراحت ۵</button>
-              </div>
-              <div class="pomo-time" id="pomoDisplay">25:00</div>
-              <div class="form-row" style="justify-content:center; max-width:300px; margin:0 auto;">
-                <select id="pomoCourse" class="grow"></select>
-              </div>
-              <div class="pomo-controls">
-                <button class="btn btn-primary" onclick="togglePomo()" id="pomoStartBtn">▶ شروع</button>
-                <button class="btn btn-ghost" onclick="resetPomo()">↺ ریست</button>
-                <button class="btn" onclick="logManualPomo()">✅ ثبت دستی</button>
-              </div>
-            </div>
-            <div id="pomoHistory" class="item-list" style="margin-top:14px;"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- TAB 3: COURSE PHOTO VAULT -->
-      <!-- TAB 3: COURSE PHOTO & FILE VAULT -->
-      <section id="tab-vault" class="tab-view">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">📂 گالری تصاویر و جزوه‌های دروس</div>
-            <button class="btn btn-ghost btn-sm" onclick="openManageModal('tags')">🏷️ مدیریت تگ‌ها</button>
-          </div>
-
-          <div class="pill-row">
-            <button class="pill active" id="btnVaultPhotos" onclick="switchVaultMode('photos')">📸 تصاویر (<span id="vaultPhotoCount">0</span>)</button>
-            <button class="pill" id="btnVaultFiles" onclick="switchVaultMode('files')">📄 فایل‌ها و PDF (<span id="vaultFileCount">0</span>)</button>
-          </div>
-
-          <!-- Photos Mode Controls -->
-          <div id="vaultPhotosPane">
-            <div id="sharedPhotoBanner" class="shared-banner">
-              <img id="sharedPreviewImg" alt="shared" />
-              <div style="flex:1; min-width:180px; display:flex; flex-direction:column; gap:8px;">
-                <div style="font-size:13px; font-weight:700; color:var(--cyan);">📲 تصویر اشتراک‌گذاری‌شده آماده ذخیره است:</div>
-                <div class="form-row" style="margin:0;">
-                  <select id="sharedPhotoTag"></select>
-                  <input id="sharedPhotoTitle" class="grow" placeholder="عنوان عکس..." />
-                  <button class="btn btn-primary btn-sm" onclick="confirmSharedPhoto()">💾 ذخیره</button>
-                  <button class="btn btn-ghost btn-sm" onclick="cancelSharedPhoto()">لغو</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="form-row">
-              <select id="photoTag"></select>
-              <input id="photoTitleInput" class="grow" placeholder="توضیح عکس (مثلاً: تمرین فصل ۴)" />
-              <label class="btn btn-primary" style="cursor:pointer;">
-                📷 انتخاب / دوربین
-                <input type="file" id="photoFileInput" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
-              </label>
-            </div>
-          </div>
-
-          <!-- Files / PDF Mode Controls -->
-          <div id="vaultFilesPane" style="display:none;">
-            <div class="time-summary" style="margin-bottom:10px;">
-              💡 برای بایگانی خودکار PDF یا فایل Word، کافی است آن را به ربات تلگرام فوروارد کنی تا در گوگل درایو ذخیره و اینجا اضافه شود؛ یا لینک آن را دستی پایین ثبت کن.
-            </div>
-            <div class="form-row">
-              <select id="fileTag"></select>
-              <input id="fileTitleInput" class="grow" placeholder="نام جزوه یا فایل (مثلاً: جزوه کامل فصل ۲)" />
-            </div>
-            <div class="form-row">
-              <input id="fileUrlInput" class="grow" style="direction:ltr;" placeholder="https://drive.google.com/..." />
-              <button class="btn btn-primary" onclick="addManualFile()">+ ثبت فایل</button>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <input id="vaultSearch" class="grow" placeholder="🔍 جستجو در عنوان، تگ یا تاریخ..." oninput="renderVault()" />
-          </div>
-          <div id="vaultTagFilter" class="pill-row"></div>
-          <div id="photoGalleryGrid" class="photo-grid"></div>
-          <div id="filesListContainer" class="item-list" style="display:none;"></div>
-        </div>
-      </section>
-      <!-- TAB 5: QUICK NOTES & DAILY JOURNAL -->
-      <section id="tab-notes" class="tab-view">
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">📝 یادداشت سریع، ژورنال روزانه و نکات درسی</div>
-            <span class="badge b-cyan" id="notesCountBadge">0 یادداشت</span>
-          </div>
-          <div class="form-row">
-            <select id="noteType">
-              <option value="daily">📅 ژورنال و بازنگری روزانه</option>
-              <option value="study">📚 نکته درسی (قابل مرور با فاصله)</option>
-              <option value="idea">💡 ایده و یادداشت سریع</option>
-            </select>
-            <select id="noteTag"></select>
-            <select id="noteEnergy" title="سطح انرژی و تمرکز">
-              <option value="5">⚡ انرژی ۵ (عالی)</option>
-              <option value="4" selected>🔋 انرژی ۴ (خوب)</option>
-              <option value="3">🟡 انرژی ۳ (متوسط)</option>
-              <option value="2">🟠 انرژی ۲ (خسته)</option>
-              <option value="1">🔴 انرژی ۱ (فرسوده)</option>
-            </select>
-          </div>
-          <div class="form-row">
-            <input id="noteTitle" class="grow" placeholder="تیتر کوتاه (مثلاً: نکته مهم فصل ۳ دینامیک یا وضعیت تمرکز امروز)" />
-          </div>
-          <div class="form-row">
-            <textarea id="noteContent" placeholder="متن یادداشت، مانع اصلی امروز یا خلاصه مفهومی که یاد گرفتی..." style="width:100%; min-height:84px; resize:vertical; background:rgba(7,11,20,.85); border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:10px; font-family:inherit; font-size:13px; outline:none;"></textarea>
-          </div>
-          <div class="form-row" style="justify-content:flex-end;">
-            <button class="btn btn-primary" onclick="addNote()">💾 ثبت یادداشت</button>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="form-row">
-            <input id="noteSearch" class="grow" placeholder="🔍 جستجو در متن، عنوان یا تگ یادداشت‌ها..." oninput="renderNotes()" />
-          </div>
-          <div class="pill-row">
-            <button class="pill active" onclick="setNoteFilter('all', this)">همه</button>
-            <button class="pill" onclick="setNoteFilter('daily', this)">📅 ژورنال روزانه</button>
-            <button class="pill" onclick="setNoteFilter('study', this)">📚 نکات درسی</button>
-            <button class="pill" onclick="setNoteFilter('idea', this)">💡 ایده‌ها</button>
-          </div>
-          <div id="notesListContainer" class="item-list"></div>
-        </div>
-      </section>
-      <!-- TAB 4: FINANCE & HEATMAP -->
-      <section id="tab-finance" class="tab-view">
-        <div class="grid-3" style="margin-bottom:18px;">
-          <div class="stat-card">
-            <div class="stat-label">موجودی خالص</div>
-            <div class="stat-val" id="statBalance" style="color:var(--cyan);">0 تومان</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">مجموع هزینه‌ها</div>
-            <div class="stat-val" id="statExpense" style="color:var(--red);">0 تومان</div>
-          </div>
-          <div class="stat-card">
-            <div class="stat-label">مجموع کار عمیق</div>
-            <div class="stat-val" id="statStudyHrs" style="color:var(--green);">0 ساعت</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🟩 هیت‌مپ پیوستگی ۱۲ هفته اخیر (عادت‌ها + پومودورو)</div>
-            <span class="badge b-cyan" id="streakBadge">استمرار: 0 روز</span>
-          </div>
-          <div class="heatmap-wrap"><div id="heatmapBox" class="heatmap-grid"></div></div>
-        </div>
-
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header"><div class="card-title">💳 ثبت تراکنش مالی</div></div>
-            <div class="form-row">
-              <input id="finTitle" class="grow" placeholder="شرح تراکنش..." />
-              <input id="finAmount" type="number" style="width:130px; direction:ltr;" placeholder="مبلغ (تومان)" />
-            </div>
-            <div class="form-row">
-              <select id="finType">
-                <option value="expense">💸 هزینه</option>
-                <option value="income">💰 درآمد</option>
-              </select>
-              <button class="btn btn-primary" onclick="addFinance()">+ ثبت</button>
-            </div>
-            <div id="financeList" class="item-list"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header"><div class="card-title">📈 ساعات مطالعه به تفکیک درس</div></div>
-            <div id="studyChartBox"></div>
-          </div>
-        </div>
-      </section>
-    </main>
-  </div>
-
   <!-- Mobile Bottom Navigation -->
   <nav class="bottom-nav">
     <button class="bnav-btn active" data-tab="today" onclick="switchTab('today')"><span class="ico">📋</span>امروز</button>
@@ -709,7 +496,48 @@
       </div>
     </div>
   </div>
+<!-- Edit Task Modal -->
+  <div id="editTaskModal" class="modal-backdrop" onclick="if(event.target===this) closeEditTask()">
+    <div class="modal">
+      <div class="card-header">
+        <div class="card-title">✏️ ویرایش تسک</div>
+        <button class="btn btn-ghost btn-sm" onclick="closeEditTask()">✕</button>
+      </div>
+      <div style="display:flex; flex-direction:column; gap:10px;">
+        <label style="font-size:12px; color:var(--muted);">عنوان تسک</label>
+        <input id="editTaskTitle" placeholder="عنوان تسک..." />
 
+        <div class="switch-row">
+          <span>⏰ این تسک ددلاین مشخص دارد</span>
+          <input type="checkbox" id="editHasDeadline" onchange="toggleEditDeadlineInput()" />
+        </div>
+
+        <div id="editDeadlineRow" class="form-row" style="margin:0;">
+          <input id="editTaskDate" class="grow" style="direction:ltr; text-align:center;" placeholder="1405/09/15" />
+          <button class="btn btn-ghost btn-sm" type="button" onclick="document.getElementById('editTaskDate').value = getShamsiString()">امروز</button>
+        </div>
+
+        <div class="form-row" style="margin:0;">
+          <select id="editTaskCat" class="grow">
+            <option value="دانشگاه">🎓 دانشگاه</option>
+            <option value="پژوهش">📚 پژوهش</option>
+            <option value="شخصی">👤 شخصی</option>
+            <option value="کار">💼 کار</option>
+          </select>
+          <select id="editTaskPrio" class="grow">
+            <option value="high">🔴 اولویت بالا</option>
+            <option value="med">🟡 اولویت متوسط</option>
+            <option value="low">🟢 اولویت عادی</option>
+          </select>
+        </div>
+
+        <div style="display:flex; gap:8px; margin-top:6px;">
+          <button class="btn btn-primary grow" onclick="saveEditedTask()">💾 ذخیره تغییرات</button>
+          <button class="btn btn-ghost" onclick="closeEditTask()">لغو</button>
+        </div>
+      </div>
+    </div>
+  </div>
   <div id="toast" class="toast"></div>
 
   <script>
@@ -987,12 +815,14 @@
     }
 
     /* ========= 5. TODAY, TIME BLOCKS & TASKS ========= */
-    function renderHeader() {
+   function renderHeader() {
       const now = new Date();
       const [jy, jm, jd] = gregorianToJalali(now.getFullYear(), now.getMonth() + 1, now.getDate());
       document.getElementById('headerDate').textContent = `${WEEKDAYS_FA[now.getDay()]}، ${jd} ${MONTHS_FA[jm]} ${jy}`;
-      const td = document.getElementById('taskDate');
-      if (!td.value) td.value = getShamsiString(now);
+    }
+
+    function setTodayTaskDate() {
+      document.getElementById('taskDate').value = getShamsiString();
     }
 
     function renderClasses() {
@@ -1130,21 +960,36 @@
       return ageMs > 30 * 86400000;
     }
 
-    function renderTasks() {
+function renderTasks() {
       const q = (document.getElementById('taskSearch')?.value || '').trim().toLowerCase();
       const activeTasks = state.tasks.filter(t => !t.deleted);
-      const openCount = activeTasks.filter(t => !t.done).length;
-      document.getElementById('openTasksBadge').textContent = `${openCount} باز`;
+      const openTasks = activeTasks.filter(t => !t.done);
+      document.getElementById('openTasksBadge').textContent = `${openTasks.length} باز`;
 
       let filtered = activeTasks;
-      if (taskFilter === 'open') filtered = activeTasks.filter(t => !t.done);
+      if (taskFilter === 'open') filtered = openTasks;
+      else if (taskFilter === 'deadline') filtered = openTasks.filter(t => Boolean((t.date || '').trim()));
+      else if (taskFilter === 'nodate') filtered = openTasks.filter(t => !(t.date || '').trim());
       else if (taskFilter === 'done') filtered = activeTasks.filter(t => t.done && !isArchivedTask(t));
       else if (taskFilter === 'archive') filtered = activeTasks.filter(t => isArchivedTask(t));
 
-      if (q) filtered = filtered.filter(t => (t.title + ' ' + t.category + ' ' + t.date).toLowerCase().includes(q));
+      if (q) filtered = filtered.filter(t => (t.title + ' ' + t.category + ' ' + (t.date || '')).toLowerCase().includes(q));
 
       const prioOrder = { high: 0, med: 1, low: 2 };
-      filtered.sort((a, b) => (a.done - b.done) || ((prioOrder[a.priority] ?? 1) - (prioOrder[b.priority] ?? 1)));
+      const isUrgent = (t) => !t.done && Boolean((t.date || '').trim()) && daysUntilShamsi(t.date) <= 0;
+
+      filtered.sort((a, b) => {
+        if (a.done !== b.done) return a.done - b.done;
+        const uA = isUrgent(a) ? 0 : 1;
+        const uB = isUrgent(b) ? 0 : 1;
+        if (uA !== uB) return uA - uB;
+        if (uA === 0) return daysUntilShamsi(a.date) - daysUntilShamsi(b.date);
+        const pDiff = (prioOrder[a.priority] ?? 1) - (prioOrder[b.priority] ?? 1);
+        if (pDiff !== 0) return pDiff;
+        const dA = (a.date || '').trim() ? daysUntilShamsi(a.date) : 999999;
+        const dB = (b.date || '').trim() ? daysUntilShamsi(b.date) : 999999;
+        return dA - dB;
+      });
 
       const box = document.getElementById('tasksContainer');
       if (!filtered.length) {
@@ -1154,35 +999,107 @@
       box.innerHTML = filtered.map(t => {
         const pBadge = t.priority === 'high' ? '<span class="badge b-high">بالا</span>' :
                        t.priority === 'med' ? '<span class="badge b-med">متوسط</span>' : '<span class="badge b-low">عادی</span>';
+
+        const cleanDate = (t.date || '').trim();
+        let dateBadge = `<span class="badge" style="background:rgba(129,140,248,.16); color:var(--indigo);">♾️ باز</span>`;
+        if (cleanDate) {
+          if (t.done) {
+            dateBadge = `<span>📅 ${escapeHTML(cleanDate)}</span>`;
+          } else {
+            const d = daysUntilShamsi(cleanDate);
+            if (d < 0) dateBadge = `<span class="badge b-high">⚠️ عقب‌افتاده (${Math.abs(d)} روز) • ${escapeHTML(cleanDate)}</span>`;
+            else if (d === 0) dateBadge = `<span class="badge b-med">⏰ ددلاین امروز • ${escapeHTML(cleanDate)}</span>`;
+            else if (d === 1) dateBadge = `<span class="badge b-med">⏰ فردا • ${escapeHTML(cleanDate)}</span>`;
+            else dateBadge = `<span>⏰ ${escapeHTML(cleanDate)} (${d} روز مانده)</span>`;
+          }
+        }
+
         return `
           <div class="item-row ${t.done ? 'done' : ''}">
             <div class="item-left">
               <button class="check-btn ${t.done ? 'checked' : ''}" onclick="toggleTask('${t.id}')">${t.done ? '✓' : ''}</button>
               <div style="min-width:0;">
                 <div class="item-title">${escapeHTML(t.title)}</div>
-                <div class="item-meta"><span>📅 ${t.date || '-'}</span><span>🏷️ ${t.category || 'عمومی'}</span>${pBadge}</div>
+                <div class="item-meta">${dateBadge}<span>🏷️ ${escapeHTML(t.category || 'عمومی')}</span>${pBadge}</div>
               </div>
             </div>
-            <button class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')">✕</button>
+            <div style="display:flex; gap:6px; flex-shrink:0;">
+              <button class="btn btn-ghost btn-sm" onclick="openEditTask('${t.id}')" title="ویرایش تسک">✏️</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteTask('${t.id}')" title="حذف">✕</button>
+            </div>
           </div>`;
       }).join('');
     }
 
     async function addTask() {
       const titleEl = document.getElementById('taskTitle');
+      const dateEl = document.getElementById('taskDate');
       const title = titleEl.value.trim();
       if (!title) return showToast('عنوان تسک را وارد کن');
+      const deadline = dateEl.value.trim().replace(/-/g, '/');
+
       state.tasks.unshift({
         id: uid(), title,
-        date: document.getElementById('taskDate').value.trim() || getShamsiString(),
+        date: deadline, // خالی = تسک باز بدون ددلاین
         category: document.getElementById('taskCat').value,
         priority: document.getElementById('taskPrio').value,
         done: false, updatedAt: Date.now(), deleted: false
       });
       titleEl.value = '';
+      dateEl.value = '';
       await saveState();
       renderTasks();
-      showToast('تسک اضافه شد');
+      showToast(deadline ? `تسک با ددلاین ${deadline} ثبت شد` : 'تسک باز (بدون ددلاین) ثبت شد');
+    }
+
+    let editingTaskId = null;
+
+    function openEditTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (!t) return;
+      editingTaskId = id;
+      document.getElementById('editTaskTitle').value = t.title || '';
+      const hasDate = Boolean((t.date || '').trim());
+      document.getElementById('editHasDeadline').checked = hasDate;
+      document.getElementById('editTaskDate').value = t.date || '';
+      document.getElementById('editTaskCat').value = t.category || 'دانشگاه';
+      document.getElementById('editTaskPrio').value = t.priority || 'med';
+      toggleEditDeadlineInput();
+      document.getElementById('editTaskModal').classList.add('open');
+    }
+
+    function toggleEditDeadlineInput() {
+      const checked = document.getElementById('editHasDeadline').checked;
+      document.getElementById('editDeadlineRow').style.display = checked ? 'flex' : 'none';
+      if (checked && !document.getElementById('editTaskDate').value.trim()) {
+        document.getElementById('editTaskDate').value = getShamsiString();
+      }
+    }
+
+    function closeEditTask() {
+      editingTaskId = null;
+      document.getElementById('editTaskModal').classList.remove('open');
+    }
+
+    async function saveEditedTask() {
+      const t = state.tasks.find(x => x.id === editingTaskId);
+      if (!t) return;
+      const newTitle = document.getElementById('editTaskTitle').value.trim();
+      if (!newTitle) return showToast('عنوان تسک نمی‌تواند خالی باشد');
+
+      const hasDeadline = document.getElementById('editHasDeadline').checked;
+      const newDate = hasDeadline ? document.getElementById('editTaskDate').value.trim().replace(/-/g, '/') : '';
+
+      t.title = newTitle;
+      t.date = newDate;
+      t.category = document.getElementById('editTaskCat').value;
+      t.priority = document.getElementById('editTaskPrio').value;
+      t.updatedAt = Date.now();
+
+      await saveState();
+      renderTasks();
+      closeEditTask();
+      showToast('✅ تسک ویرایش شد');
     }
 
     async function toggleTask(id) {
@@ -1202,7 +1119,6 @@
       await saveState();
       renderTasks();
     }
-
     /* ========= 6. HABITS & POMODORO ========= */
     function isHabitDoneOn(dateStr, habitId) {
       return Boolean(state.habitLogs[dateStr]?.[habitId]?.done);
