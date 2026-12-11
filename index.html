@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b0f19" />
-  <title>Life OS v3 — اتاق فرمان شخصی</title>
+  <title>Life OS v4 — اتاق فرمان J.A.R.V.I.S</title>
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <script>
@@ -54,7 +54,7 @@
     /* Sidebar (Desktop) */
     .sidebar {
       width: 256px;
-      background: rgba(11, 15, 25, 0.9);
+      background: rgba(11, 15, 25, 0.92);
       backdrop-filter: blur(18px);
       border-left: 1px solid var(--border);
       padding: 22px 16px;
@@ -118,12 +118,16 @@
     .btn-primary:hover { filter: brightness(1.1); }
     .btn-amber { background: rgba(251,191,36,.14); border-color: rgba(251,191,36,.38); color: var(--amber); }
     .btn-amber:hover { background: rgba(251,191,36,.24); }
+    .btn-green { background: rgba(52,211,153,.14); border-color: rgba(52,211,153,.38); color: var(--green); }
+    .btn-green:hover { background: rgba(52,211,153,.24); }
     .btn-ghost { background: rgba(148,163,184,.08); border-color: rgba(148,163,184,.2); color: var(--text); }
     .btn-danger { background: rgba(248,113,113,.12); border-color: rgba(248,113,113,.3); color: var(--red); }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
 
     .tab-view { display: none; animation: fadeIn .2s ease; }
     .tab-view.active { display: block; }
+    .sub-view { display: none; animation: fadeIn .18s ease; }
+    .sub-view.active { display: block; }
     @keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
 
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
@@ -138,7 +142,7 @@
 
     /* Command Center Strip */
     .command-bar {
-      background: linear-gradient(135deg, rgba(15, 23, 42, 0.9), rgba(30, 41, 59, 0.72));
+      background: linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(30, 41, 59, 0.74));
       border: 1px solid var(--border-strong);
       border-radius: var(--radius);
       padding: 16px 18px;
@@ -173,9 +177,9 @@
 
     .pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
     .pill {
-      padding: 5px 12px; border-radius: 99px; font-size: 12px; cursor: pointer;
+      padding: 6px 13px; border-radius: 99px; font-size: 12px; cursor: pointer;
       background: rgba(148,163,184,.1); border: 1px solid transparent; color: var(--muted);
-      font-family: inherit; transition: .18s;
+      font-family: inherit; font-weight: 600; transition: .18s;
     }
     .pill.active { background: rgba(56,189,248,.18); border-color: var(--border-strong); color: var(--cyan); }
     .badge { padding: 2px 8px; border-radius: 99px; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 4px; }
@@ -183,6 +187,7 @@
     .b-med { background: rgba(251,191,36,.15); color: var(--amber); }
     .b-low { background: rgba(52,211,153,.15); color: var(--green); }
     .b-cyan { background: rgba(56,189,248,.15); color: var(--cyan); }
+    .b-indigo { background: rgba(129,140,248,.18); color: var(--indigo); }
 
     .item-list { display: flex; flex-direction: column; gap: 8px; }
     .item-row {
@@ -192,7 +197,7 @@
       transition: .18s;
     }
     .item-row:hover { border-color: var(--border-strong); }
-    .item-row.done { opacity: .52; }
+    .item-row.done { opacity: .55; }
     .item-row.done .item-title { text-decoration: line-through; }
     .item-left { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; }
     .check-btn {
@@ -204,7 +209,7 @@
     .item-title { font-size: 13.5px; font-weight: 600; word-break: break-word; }
     .item-meta { font-size: 11.5px; color: var(--muted); display: flex; gap: 8px; flex-wrap: wrap; margin-top: 2px; }
 
-    /* Vision Six-Box Grid */
+    /* Vision Six-Box & Day Reset Wizard */
     .vision-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
     .vision-box {
       background: rgba(7, 11, 20, 0.62); border: 1px solid var(--border);
@@ -216,7 +221,17 @@
     .vision-box.boss { border-color: rgba(251,191,36,.32); }
     .vision-box.boss label { color: var(--amber); }
 
-    /* Goal Card */
+    .reset-q {
+      background: rgba(7, 11, 20, 0.6); border: 1px solid rgba(148,163,184,.15);
+      border-radius: 12px; padding: 12px; margin-bottom: 10px;
+    }
+    .reset-q label { display: block; font-size: 12.5px; font-weight: 700; color: var(--text); margin-bottom: 6px; }
+    .reset-section-title {
+      font-size: 13px; font-weight: 800; color: var(--amber);
+      margin: 14px 0 8px; padding-bottom: 4px; border-bottom: 1px solid rgba(251,191,36,.22);
+    }
+
+    /* Goal Card & Paper Stage */
     .goal-card {
       background: rgba(7, 11, 20, 0.62); border: 1px solid var(--border);
       border-radius: 14px; padding: 14px; display: flex; flex-direction: column; gap: 10px;
@@ -225,6 +240,11 @@
       background: rgba(56,189,248,.07); border: 1px dashed rgba(56,189,248,.3);
       border-radius: 10px; padding: 9px 11px; font-size: 12.5px; color: var(--text);
     }
+    .stage-card {
+      background: rgba(7, 11, 20, 0.62); border: 1px solid var(--border);
+      border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px;
+    }
+    .stage-card.done { border-color: rgba(52,211,153,.35); background: rgba(52,211,153,.05); }
 
     /* Free Time Banner */
     .time-summary {
@@ -291,7 +311,7 @@
     }
     .modal-backdrop.open { display: grid; }
     .modal {
-      width: 100%; max-width: 560px; background: var(--card-solid);
+      width: 100%; max-width: 580px; background: var(--card-solid);
       border: 1px solid var(--border-strong); border-radius: 18px; padding: 20px;
       max-height: 90vh; overflow-y: auto;
     }
@@ -343,17 +363,17 @@
     <!-- Desktop Sidebar -->
     <aside class="sidebar">
       <div class="brand">
-        <div class="brand-logo">L</div>
+        <div class="brand-logo">J</div>
         <div>
-          <h1>Life OS <small style="color:var(--cyan); font-size:11px;">v3</small></h1>
-          <span>Command Center • Local-First</span>
+          <h1>Life OS <small style="color:var(--cyan); font-size:11px;">v4</small></h1>
+          <span>J.A.R.V.I.S • Command Center</span>
         </div>
       </div>
       <button class="nav-btn active" data-tab="today" onclick="switchTab('today')">📋 امروز و اتاق فرمان</button>
-      <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')">🎯 اهداف و ریست</button>
+      <button class="nav-btn" data-tab="goals" onclick="switchTab('goals')">🎯 اهداف، ریست و مقاله</button>
       <button class="nav-btn" data-tab="habits" onclick="switchTab('habits')">🔥 عادت‌ها و تمرکز</button>
       <button class="nav-btn" data-tab="vault" onclick="switchTab('vault')">📂 گالری و فایل‌ها</button>
-      <button class="nav-btn" data-tab="notes" onclick="switchTab('notes')">📝 یادداشت و ژورنال</button>
+      <button class="nav-btn" data-tab="notes" onclick="switchTab('notes')">🧠 دانشنامه و ژورنال</button>
       <button class="nav-btn" data-tab="finance" onclick="switchTab('finance')">📊 مالی و هیت‌مپ</button>
       <div class="sidebar-footer">
         <button class="btn btn-amber" onclick="openInterruptModal()">⚡ وقفه آگاهی</button>
@@ -387,9 +407,11 @@
         <div class="command-bar">
           <div class="cc-block">
             <div class="cc-label">⚔️ مأموریت ماه (BOSS FIGHT)</div>
-            <div class="cc-val" id="ccBossFight">هنوز ثبت نشده — از تب «اهداف و ریست» تعریف کن</div>
-            <div style="margin-top:4px;">
-              <button class="btn btn-ghost btn-sm" onclick="switchTab('goals')">✏️ ویرایش ویژن و اهداف</button>
+            <div class="cc-val" id="ccBossFight">هنوز ثبت نشده — از تب «اهداف، ریست و مقاله» تعریف کن</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:4px;">
+              <button class="btn btn-ghost btn-sm" onclick="switchTab('goals'); switchGoalsSub('vision')">🧭 برگه شش‌خانه</button>
+              <button class="btn btn-ghost btn-sm" onclick="switchTab('goals'); switchGoalsSub('reset')">🌅 تمرین یک‌روزه</button>
+              <button class="btn btn-ghost btn-sm" onclick="switchTab('goals'); switchGoalsSub('paper')">📄 پایپ‌لاین مقاله</button>
             </div>
           </div>
           <div class="cc-block">
@@ -468,66 +490,226 @@
         </div>
       </section>
 
-      <!-- TAB 2: GOALS & DAY RESET -->
+      <!-- TAB 2: GOALS, DAY RESET WIZARD & RESEARCH PIPELINE -->
       <section id="tab-goals" class="tab-view">
-        <!-- Six-Box Identity Reset -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🧭 برگه شش‌خانه تغییر هویت (Day Reset)</div>
-            <button class="btn btn-primary btn-sm" onclick="saveVisionBoard()">💾 ذخیره برگه شش‌خانه</button>
-          </div>
-          <div class="vision-grid">
-            <div class="vision-box anti">
-              <label for="visAnti">🚫 آنتی‌ویژن (ضد چشم‌انداز — آینده‌ای که هرگز نمی‌پذیری)</label>
-              <textarea id="visAnti" placeholder="اگر ۵ سال آینده با همین اهمال‌کاری و عادت‌های ضعیف بگذرد، دقیقاً به چه زندگی تکراری و تلخی می‌رسی؟"></textarea>
+        <div class="pill-row" style="margin-bottom:16px;">
+          <button class="pill active" data-gsub="vision" onclick="switchGoalsSub('vision')">🧭 برگه شش‌خانه</button>
+          <button class="pill" data-gsub="goals" onclick="switchGoalsSub('goals')">🎯 مسیرها و اهداف (If-Then)</button>
+          <button class="pill" data-gsub="paper" onclick="switchGoalsSub('paper')">📄 پایپ‌لاین مقاله کارشناسی</button>
+          <button class="pill" data-gsub="reset" onclick="switchGoalsSub('reset')">🌅 ویزارد تمرین یک‌روزه</button>
+        </div>
+
+        <!-- SUB 2.1: SIX-BOX VISION BOARD -->
+        <div id="gsub-vision" class="sub-view active">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🧭 برگه شش‌خانه بازی زندگی (Six-Box Identity Board)</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-ghost btn-sm" onclick="copyWeeklyReviewPrompt()">📋 کپی پرامپت بازبینی هفتگی</button>
+                <button class="btn btn-primary btn-sm" onclick="saveVisionBoard()">💾 ذخیره برگه شش‌خانه</button>
+              </div>
             </div>
-            <div class="vision-box">
-              <label for="visMain">✨ ویژن (چشم‌انداز — هویت و زندگی ایده‌آل ۳ تا ۵ ساله)</label>
-              <textarea id="visMain" placeholder="به چه مهندس، پژوهشگر و انسانی تبدیل شده‌ای؟ یک روز عادی در این زندگی چگونه می‌گذرد؟"></textarea>
-            </div>
-            <div class="vision-box">
-              <label for="visYear">🏁 مأموریت ۱ ساله (1-Year Mission)</label>
-              <textarea id="visYear" placeholder="یک نتیجه عینی و قابل اندازه‌گیری که تا پایان امسال باید ساخته شود..."></textarea>
-            </div>
-            <div class="vision-box boss">
-              <label for="visBoss">⚔️ غول مرحله ماهانه (Monthly Boss Fight)</label>
-              <textarea id="visBoss" placeholder="مهم‌ترین پروژه، امتحان یا مهارتی که شکست دادن آن در این ماه، کل مسیر را جلو می‌برد..."></textarea>
-            </div>
-            <div class="vision-box">
-              <label for="visLevers">⚙️ اهرم‌های روزانه (هر خط یک اقدام کلیدی روزانه)</label>
-              <textarea id="visLevers" placeholder="۲ ساعت مطالعه عمیق صبح&#10;۱ ساعت کدنویسی یا پژوهش&#10;ثبت وقفه آگاهی شبانه"></textarea>
-            </div>
-            <div class="vision-box">
-              <label for="visRules">🛡️ قوانین و خط قرمزهای بازی (Constraints)</label>
-              <textarea id="visRules" placeholder="چه کارهایی را برای حفظ انرژی و تمرکز، دیگر تحت هیچ شرایطی انجام نمی‌دهی؟"></textarea>
+            <div class="vision-grid">
+              <div class="vision-box anti">
+                <label for="visAnti">🚫 آنتی‌ویژن (ضد چشم‌انداز — چیزی که سرش بازی می‌کنی)</label>
+                <textarea id="visAnti" placeholder="اگر ۵ سال آینده هیچ‌چیز عوض نشود، دقیقاً به چه زندگی تکراری و تلخی می‌رسی؟"></textarea>
+              </div>
+              <div class="vision-box">
+                <label for="visMain">✨ ویژن (چشم‌انداز — شرط بردن بازی)</label>
+                <textarea id="visMain" placeholder="به چه مهندس، پژوهشگر و انسانی تبدیل شده‌ای؟ یک روز عادی در این زندگی چه شکلی است؟"></textarea>
+              </div>
+              <div class="vision-box">
+                <label for="visYear">🏁 مأموریت ۱ ساله (مأموریت اصلی)</label>
+                <textarea id="visYear" placeholder="یک نشانه ملموس و قابل سنجش که یک سال بعد ثابت کند الگوی قدیمی شکسته است..."></textarea>
+              </div>
+              <div class="vision-box boss">
+                <label for="visBoss">⚔️ غول مرحله ماهانه (Monthly Boss Fight)</label>
+                <textarea id="visBoss" placeholder="مهم‌ترین پروژه، امتحان یا مهارتی که شکست دادن آن در این ماه کل مسیر را جلو می‌برد..."></textarea>
+              </div>
+              <div class="vision-box">
+                <label for="visLevers">⚙️ اهرم‌های روزانه (مأموریت‌های فرعی — هر خط یک مورد)</label>
+                <textarea id="visLevers" placeholder="۲ ساعت مطالعه عمیق صبح&#10;۳۰ دقیقه زبان انگلیسی تخصصی&#10;بررسی یک قطعه یا مکانیزم مهندسی"></textarea>
+              </div>
+              <div class="vision-box">
+                <label for="visRules">🛡️ قوانین و محدودیت‌های بازی (Constraints)</label>
+                <textarea id="visRules" placeholder="چه چیزهایی را برای رسیدن به هدف فدا نمی‌کنی و چه خط قرمزهایی داری؟"></textarea>
+              </div>
             </div>
           </div>
         </div>
 
-        <!-- If-Then Goals & Milestones -->
-        <div class="card">
-          <div class="card-header">
-            <div class="card-title">🎯 اهداف کلان با قصد اجرایی (If-Then) و مایلستون</div>
-            <span class="badge b-cyan" id="goalsCountBadge">0 هدف فعال</span>
+        <!-- SUB 2.2: GOALS & LIFE TRACKS -->
+        <div id="gsub-goals" class="sub-view">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🎯 اهداف کلان و درخت مسیرها (If-Then)</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <button class="btn btn-amber btn-sm" onclick="seedSixRoadmapGoals()" title="بارگذاری ساختار پیشنهادی ۶ هدف اصلی">✨ بارگذاری ۶ مسیر اصلی من</button>
+                <span class="badge b-cyan" id="goalsCountBadge">0 هدف</span>
+              </div>
+            </div>
+            <div class="form-row">
+              <input id="goalTitle" autocomplete="off" class="grow" placeholder="عنوان هدف کلان (مثلاً: تسلط بر انگلیسی تخصصی مکانیک)..." />
+              <select id="goalStatus">
+                <option value="active">🔥 فعال (در حال اجرا)</option>
+                <option value="maintain">🛡️ نگهداری (سبک و پیوسته)</option>
+                <option value="queued">⏳ در صف فصل بعدی</option>
+              </select>
+              <select id="goalCat">
+                <option value="دانشگاه">🎓 دانشگاه</option>
+                <option value="پژوهش">📚 پژوهش</option>
+                <option value="زبان">🌐 زبان</option>
+                <option value="مهندسی و صنعت">⚙️ مهندسی و صنعت</option>
+                <option value="شخصی">👤 شخصی</option>
+              </select>
+              <input id="goalDeadline" autocomplete="off" style="width:122px; direction:ltr; text-align:center;" placeholder="ددلاین (اختیاری)" />
+            </div>
+            <div class="form-row">
+              <input id="goalIfThen" autocomplete="off" class="grow" placeholder="قصد اجرایی (اگر [زمان/مکان] شد، آنگاه [رفتار] را انجام می‌دهم)..." />
+            </div>
+            <div class="form-row">
+              <input id="goalFirstStep" autocomplete="off" class="grow" placeholder="اولین اقدام ۱۵ دقیقه‌ای برای حذف اهمال‌کاری..." />
+              <button class="btn btn-primary" onclick="addGoal()">+ افزودن هدف</button>
+            </div>
+            <div class="pill-row">
+              <button class="pill active" onclick="setGoalStatusFilter('all', this)">همه مسیرها</button>
+              <button class="pill" onclick="setGoalStatusFilter('active', this)">🔥 فعال</button>
+              <button class="pill" onclick="setGoalStatusFilter('maintain', this)">🛡️ نگهداری</button>
+              <button class="pill" onclick="setGoalStatusFilter('queued', this)">⏳ در صف</button>
+            </div>
+            <div id="goalsContainer" class="item-list" style="gap:12px;"></div>
           </div>
-          <div class="form-row">
-            <input id="goalTitle" autocomplete="off" class="grow" placeholder="عنوان هدف کلان (مثلاً: جمع‌بندی کامل دینامیک یا انتشار مقاله)..." />
-            <select id="goalCat">
-              <option value="دانشگاه">🎓 دانشگاه</option>
-              <option value="پژوهش">📚 پژوهش</option>
-              <option value="شخصی">👤 شخصی</option>
-              <option value="کار">💼 کار</option>
-            </select>
-            <input id="goalDeadline" autocomplete="off" style="width:128px; direction:ltr; text-align:center;" placeholder="1405/10/19" title="ددلاین اختیاری" />
+        </div>
+
+        <!-- SUB 2.3: RESEARCH PAPER PIPELINE -->
+        <div id="gsub-paper" class="sub-view">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📄 پایپ‌لاین نگارش مقاله کارشناسی (Research Pipeline)</div>
+              <span class="badge b-low" id="paperProgressBadge">0% تکمیل</span>
+            </div>
+            <div class="progress-bar" style="margin-bottom:14px;">
+              <div class="progress-fill" id="paperProgressFill" style="width:0%;"></div>
+            </div>
+            <div class="form-row">
+              <input id="paperTopic" autocomplete="off" class="grow" placeholder="عنوان یا حوزه پیشنهادی مقاله (مثلاً: کنترل و AI / پیشرانش / مکانیک)..." />
+              <input id="paperAdvisor" autocomplete="off" style="width:190px;" placeholder="استاد راهنما / همکار" />
+              <input id="paperVenue" autocomplete="off" style="width:190px;" placeholder="ژورنال یا کنفرانس هدف" />
+              <button class="btn btn-primary btn-sm" onclick="savePaperMeta()">💾 ذخیره مشخصات</button>
+            </div>
+            <div id="paperStagesContainer" class="grid-2" style="gap:12px; margin-top:10px;"></div>
           </div>
-          <div class="form-row">
-            <input id="goalIfThen" autocomplete="off" class="grow" placeholder="قصد اجرایی (اگر [زمان/مکان] شد، آنگاه [رفتار] را انجام می‌دهم)..." />
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">📚 بانک مقالات مرجع خوانده‌شده (Literature Log)</div>
+              <span class="badge b-cyan" id="paperRefsCount">0 مقاله</span>
+            </div>
+            <div class="form-row">
+              <input id="refTitle" autocomplete="off" class="grow" placeholder="عنوان یا نویسنده/سال مقاله مرجع..." />
+              <input id="refFinding" autocomplete="off" class="grow" placeholder="خلاصه یافته کلیدی، روش یا شکاف پژوهشی (Gap)..." />
+              <button class="btn btn-primary btn-sm" onclick="addPaperRef()">+ ثبت مرجع</button>
+            </div>
+            <div id="paperRefsContainer" class="item-list"></div>
           </div>
-          <div class="form-row">
-            <input id="goalFirstStep" autocomplete="off" class="grow" placeholder="اولین اقدام ۱۵ دقیقه‌ای برای حذف اهمال‌کاری..." />
-            <button class="btn btn-primary" onclick="addGoal()">+ افزودن هدف</button>
+        </div>
+
+        <!-- SUB 2.4: DAN KOE ONE-DAY RESET WIZARD -->
+        <div id="gsub-reset" class="sub-view">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">🌅 ویزارد تمرین یک‌روزه تغییر زندگی (دن کو)</div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button class="btn btn-amber btn-sm" onclick="copyDayResetPrompt()">📋 کپی پرامپت کشف الگوها (برای AI)</button>
+                <button class="btn btn-green btn-sm" onclick="applyResetToVision()">⚡ انتقال جمع‌بندی به برگه شش‌خانه</button>
+                <button class="btn btn-primary btn-sm" onclick="saveDayReset()">💾 ذخیره پاسخ‌ها</button>
+              </div>
+            </div>
+            <p style="font-size:12.5px; color:var(--muted); margin-bottom:10px;">
+              بخش صبح را صادقانه و بی‌تعارف خودت بنویس. شب با دکمه «کپی پرامپت کشف الگوها»، جواب‌ها را به Gemini یا ربات تلگرام بده تا الگوهای پنهانت را بیرون بکشد، سپس جمع‌بندی ۴ جمله‌ای را مستقیم به برگه شش‌خانه منتقل کن.
+            </p>
+
+            <div class="reset-section-title">بخش اول صبح — دردی که به آن عادت کرده‌ای</div>
+            <div class="reset-q">
+              <label>۱. کدام نارضایتی را آن‌قدر تحمل کرده‌ای که دیگر به چشمت نمی‌آید؟ سه شکایتی که امسال تکرار کرده‌ای بی‌آن‌که برایشان کاری کنی چیست؟</label>
+              <textarea id="dr_q1"></textarea>
+            </div>
+            <div class="reset-q">
+              <label>۲. اگر غریبه‌ای فقط کارهایت را ببیند و حرف‌هایت را نشنود، نتیجه می‌گیرد واقعاً دنبال چه هستی؟</label>
+              <textarea id="dr_q2"></textarea>
+            </div>
+            <div class="reset-q">
+              <label>۳. کدام حقیقت درباره زندگی امروزت را پیش آدمی که قبولش داری، نمی‌توانی به زبان بیاوری؟</label>
+              <textarea id="dr_q3"></textarea>
+            </div>
+
+            <div class="reset-section-title">بخش دوم صبح — ضدچشم‌انداز (زندگی‌ای که نمی‌خواهی)</div>
+            <div class="reset-q">
+              <label>۴. پنج و ده سال بعد، اگر هیچ‌چیز عوض نشود: یک سه‌شنبه معمولی از بیدار شدن تا خواب چگونه است؟ چه فرصت‌هایی از دست رفته؟</label>
+              <textarea id="dr_q4"></textarea>
+            </div>
+            <div class="reset-q">
+              <label>۵. آخر عمر، اگر همیشه راه امن را رفته باشی: چه چیزی را هرگز تجربه نکردی و چه آدمی هرگز نشدی؟</label>
+              <textarea id="dr_q5"></textarea>
+            </div>
+            <div class="reset-q">
+              <label>۶. کدام جمله «من از آن آدم‌هایی هستم که...» تا امروز نگهت داشته؟ بی‌آبروترین دلیلت برای تغییر نکردن چیست؟</label>
+              <textarea id="dr_q6"></textarea>
+            </div>
+
+            <div class="reset-section-title">بخش سوم صبح — نسخه اول چشم‌انداز</div>
+            <div class="reset-q">
+              <label>۷. اگر سه سال بعد هر زندگی‌ای می‌توانستی داشته باشی، سه‌شنبه‌ات چه شکلی بود؟ چه کسی الان چنین زندگی‌ای دارد؟</label>
+              <textarea id="dr_q7"></textarea>
+            </div>
+            <div class="reset-q">
+              <label>۸. چه باوری درباره خودت لازم است تا آن زندگی برایت عادی باشد؟ («من از آن آدم‌هایی هستم که...»)</label>
+              <textarea id="dr_q8"></textarea>
+            </div>
+            <div class="reset-q">
+              <label>۹. اگر از امروز همان آدم بودی، این هفته کدام یک کار را حتماً انجام می‌دادی؟</label>
+              <textarea id="dr_q9"></textarea>
+            </div>
+
+            <div class="reset-section-title">جمع‌بندی شب — ۴ جمله کلیدی و ۳ افق زمانی</div>
+            <div class="vision-grid">
+              <div class="reset-q" style="margin:0;">
+                <label>۱. واقعی‌ترین توضیح برای درجا زدن</label>
+                <textarea id="dr_e1"></textarea>
+              </div>
+              <div class="reset-q" style="margin:0;">
+                <label>۲. دشمن واقعی (الگو یا باور درونی)</label>
+                <textarea id="dr_e2"></textarea>
+              </div>
+              <div class="reset-q" style="margin:0; border-color:rgba(248,113,113,.3);">
+                <label style="color:var(--red);">۳. ضدچشم‌انداز در یک جمله</label>
+                <textarea id="dr_e3"></textarea>
+              </div>
+              <div class="reset-q" style="margin:0; border-color:rgba(56,189,248,.3);">
+                <label style="color:var(--cyan);">۴. چشم‌انداز در یک جمله</label>
+                <textarea id="dr_e4"></textarea>
+              </div>
+            </div>
+            <div class="grid-3" style="margin-top:10px;">
+              <div class="reset-q" style="margin:0;">
+                <label>🏁 افق ۱ ساله</label>
+                <textarea id="dr_hYear"></textarea>
+              </div>
+              <div class="reset-q" style="margin:0;">
+                <label>⚔️ افق ۱ ماهه (غول مرحله)</label>
+                <textarea id="dr_hMonth"></textarea>
+              </div>
+              <div class="reset-q" style="margin:0;">
+                <label>⚡ ۲ تا ۳ کار کلیدی فردا</label>
+                <textarea id="dr_hTomorrow"></textarea>
+              </div>
+            </div>
+            <div style="display:flex; justify-content:flex-end; gap:8px; flex-wrap:wrap; margin-top:14px;">
+              <button class="btn btn-amber" onclick="copyDayResetPrompt()">📋 کپی پرامپت کشف الگوها</button>
+              <button class="btn btn-green" onclick="applyResetToVision()">⚡ انتقال به برگه شش‌خانه</button>
+              <button class="btn btn-primary" onclick="saveDayReset()">💾 ذخیره تمرین</button>
+            </div>
           </div>
-          <div id="goalsContainer" class="item-list" style="gap:12px;"></div>
         </div>
       </section>
 
@@ -606,11 +788,10 @@
             </div>
           </div>
 
-          <!-- Upload Photo Pane -->
           <div id="vaultPhotosPane">
             <div class="form-row">
               <select id="photoTag"></select>
-              <input id="photoTitleInput" autocomplete="off" class="grow" placeholder="عنوان عکس یا صفحه جزوه (اختیاری)..." />
+              <input id="photoTitleInput" autocomplete="off" class="grow" placeholder="عنوان عکس، قطعه مکانیکی یا صفحه جزوه..." />
               <label class="btn btn-primary" style="cursor:pointer;">
                 📸 انتخاب / دوربین
                 <input type="file" accept="image/*" style="display:none;" onchange="handlePhotoUpload(event)" />
@@ -618,11 +799,10 @@
             </div>
           </div>
 
-          <!-- Add PDF / Drive Link Pane -->
           <div id="vaultFilesPane" style="display:none;">
             <div class="form-row">
               <select id="fileTag"></select>
-              <input id="fileTitleInput" autocomplete="off" class="grow" placeholder="عنوان جزوه یا PDF..." />
+              <input id="fileTitleInput" autocomplete="off" class="grow" placeholder="عنوان جزوه، مقاله یا PDF..." />
               <input id="fileUrlInput" autocomplete="off" class="grow" style="direction:ltr;" placeholder="https://drive.google.com/..." />
               <button class="btn btn-primary" onclick="addManualFile()">+ ثبت لینک</button>
             </div>
@@ -640,16 +820,21 @@
         </div>
       </section>
 
-      <!-- TAB 5: NOTES & JOURNAL -->
+      <!-- TAB 5: KNOWLEDGE HUB, MECHANISMS, LANGUAGES & JOURNAL -->
       <section id="tab-notes" class="tab-view">
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📝 ثبت یادداشت سریع، ژورنال یا نکته درسی</div>
+            <div class="card-title">🧠 ثبت در دانشنامه (ژورنال، کارت مکانیزم، زبان و نکات درسی)</div>
+            <button class="btn btn-ghost btn-sm" type="button" onclick="insertMechTemplate()">⚙️ قالب کارت قطعه/مکانیزم</button>
           </div>
           <div class="form-row">
-            <select id="noteType">
+            <select id="noteKind" onchange="onNoteKindChange()">
               <option value="daily">📅 ژورنال روزانه</option>
               <option value="study">📚 نکته درسی (قابل مرور ۷/۳/۱)</option>
+              <option value="mech">⚙️ کارت قطعه و مکانیزم صنعتی/خودرو</option>
+              <option value="lang_en">🌐 زبان انگلیسی (واژگان و نکته)</option>
+              <option value="lang_ar">🌐 زبان عربی</option>
+              <option value="lang_cn">🌐 زبان چینی</option>
               <option value="idea">💡 ایده و پروژه</option>
             </select>
             <select id="noteTag"></select>
@@ -662,28 +847,32 @@
             </select>
           </div>
           <div class="form-row">
-            <input id="noteTitle" autocomplete="off" class="grow" placeholder="عنوان یادداشت یا موضوع نکته..." />
+            <input id="noteTitle" autocomplete="off" class="grow" placeholder="عنوان یادداشت، نام قطعه (مثلاً: گیربکس سیاره‌ای) یا مبحث زبان..." />
           </div>
           <div class="form-row">
-            <textarea id="noteContent" placeholder="متن یادداشت، خلاصه مفهومی درس یا وضعیت ذهنی امروز..."></textarea>
+            <textarea id="noteContent" placeholder="متن یادداشت، شرح مکانیکی قطعه، واژگان زبان یا وضعیت ذهنی امروز..."></textarea>
           </div>
-          <div style="display:flex; justify-content:flex-end;">
-            <button class="btn btn-primary" onclick="addNote()">💾 ثبت یادداشت</button>
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+            <span style="font-size:11.5px; color:var(--muted);">💡 کارت‌های مکانیزم و واژگان زبان با ارسال «قطعه: ...» یا «EN: ...» در تلگرام هم خودکار اینجا اضافه می‌شوند.</span>
+            <button class="btn btn-primary" onclick="addNote()">💾 ثبت در دانشنامه</button>
           </div>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div class="card-title">📚 آرشیو یادداشت‌ها و مرور علمی</div>
-            <span class="badge b-cyan" id="notesCountBadge">0 یادداشت</span>
+            <div class="card-title">📚 آرشیو دانشنامه و مرور با فاصله</div>
+            <span class="badge b-cyan" id="notesCountBadge">0 مورد</span>
           </div>
           <div class="form-row" style="margin-bottom:8px;">
-            <input id="noteSearch" name="lifeos_filter_notes_q" type="text" class="grow" autocomplete="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="🔍 جستجو در یادداشت‌ها..." oninput="renderNotes()" />
+            <input id="noteSearch" name="lifeos_filter_notes_q" type="text" class="grow" autocomplete="off" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')" placeholder="🔍 جستجو در کل دانشنامه، قطعات، لغات و ژورنال..." oninput="renderNotes()" />
           </div>
           <div class="pill-row">
             <button class="pill active" onclick="setNoteFilter('all', this)">همه</button>
-            <button class="pill" onclick="setNoteFilter('daily', this)">📅 ژورنال</button>
+            <button class="pill" onclick="setNoteFilter('mech', this)">⚙️ قطعات و مکانیزم</button>
+            <button class="pill" onclick="setNoteFilter('lang', this)">🌐 زبان‌ها</button>
             <button class="pill" onclick="setNoteFilter('study', this)">📚 درسی</button>
+            <button class="pill" onclick="setNoteFilter('interrupt', this)">⚡ وقفه آگاهی</button>
+            <button class="pill" onclick="setNoteFilter('daily', this)">📅 ژورنال</button>
             <button class="pill" onclick="setNoteFilter('idea', this)">💡 ایده</button>
           </div>
           <div id="notesListContainer" class="item-list"></div>
@@ -708,7 +897,6 @@
         </div>
 
         <div class="grid-2">
-          <!-- Finance Tracker -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">💳 ثبت تراکنش مالی</div>
@@ -725,7 +913,6 @@
             <div id="financeList" class="item-list"></div>
           </div>
 
-          <!-- Study Chart & 84-Day Heatmap -->
           <div class="card">
             <div class="card-header">
               <div class="card-title">📈 تفکیک مطالعه و هیت‌مپ ۸۴ روزه</div>
@@ -751,7 +938,7 @@
     <button class="bnav-btn" data-tab="goals" onclick="switchTab('goals')"><span class="ico">🎯</span>اهداف</button>
     <button class="bnav-btn" data-tab="habits" onclick="switchTab('habits')"><span class="ico">🔥</span>تمرکز</button>
     <button class="bnav-btn" data-tab="vault" onclick="switchTab('vault')"><span class="ico">📂</span>گالری</button>
-    <button class="bnav-btn" data-tab="notes" onclick="switchTab('notes')"><span class="ico">📝</span>یادداشت</button>
+    <button class="bnav-btn" data-tab="notes" onclick="switchTab('notes')"><span class="ico">🧠</span>دانشنامه</button>
     <button class="bnav-btn" data-tab="finance" onclick="switchTab('finance')"><span class="ico">📊</span>تحلیل</button>
   </nav>
 
@@ -797,7 +984,6 @@
         <button class="pill" data-mtab="tags" onclick="switchManageTab('tags')">🏷️ تگ‌های درس</button>
       </div>
 
-      <!-- Manage Classes -->
       <div id="mtab-classes">
         <div class="form-row">
           <select id="mClassDay">
@@ -815,7 +1001,6 @@
         <div id="manageClassesList" class="item-list"></div>
       </div>
 
-      <!-- Manage Exams -->
       <div id="mtab-exams" style="display:none;">
         <div class="form-row">
           <input id="mExamName" autocomplete="off" class="grow" placeholder="نام درس یا کوییز" />
@@ -826,7 +1011,6 @@
         <div id="manageExamsList" class="item-list"></div>
       </div>
 
-      <!-- Manage Fixed Time Blocks -->
       <div id="mtab-blocks" style="display:none;">
         <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
           ساعات ثابت روزانه (مثلاً کار یا حضور بیرون از خانه) را وارد کن تا وقت آزاد واقعی مطالعه دقیق محاسبه شود.
@@ -840,7 +1024,6 @@
         <div id="manageBlocksList" class="item-list"></div>
       </div>
 
-      <!-- Manage Course Tags -->
       <div id="mtab-tags" style="display:none;">
         <div class="form-row">
           <input id="mTagName" autocomplete="off" class="grow" placeholder="نام تگ جدید..." />
@@ -1001,21 +1184,38 @@
       return Math.max(0, end - start);
     }
 
-    /* ========= 2. STATE & V1/V2 -> V3 MIGRATION ========= */
+    /* ========= 2. STATE & V1/V2/V3 -> V4 MIGRATION ========= */
     const DEFAULT_VISION = {
-      antiVision: '',
-      vision: '',
-      yearMission: '',
-      bossFight: '',
-      dailyLevers: '',
-      rules: '',
+      antiVision: '', vision: '', yearMission: '', bossFight: '', dailyLevers: '', rules: '', updatedAt: 0
+    };
+
+    const DEFAULT_DAY_RESET = {
+      q1: '', q2: '', q3: '', q4: '', q5: '', q6: '', q7: '', q8: '', q9: '',
+      e1: '', e2: '', e3: '', e4: '', hYear: '', hMonth: '', hTomorrow: '', updatedAt: 0
+    };
+
+    const DEFAULT_PAPER = {
+      topic: '',
+      advisor: '',
+      venue: '',
+      stages: [
+        { id: 'ps_1', title: '۱. انتخاب حوزه و استاد راهنما', desc: 'تعیین دقیق مسأله پژوهشی و هماهنگی با استاد راهنما', done: false, notes: '' },
+        { id: 'ps_2', title: '۲. مرور ادبیات (۱۰ تا ۱۵ مقاله کلیدی)', desc: 'استخراج روش‌ها، دیتاست‌ها و شکاف پژوهشی (Research Gap)', done: false, notes: '' },
+        { id: 'ps_3', title: '۳. طراحی مدل، کدنویسی یا شبیه‌سازی', desc: 'پیاده‌سازی معماری پیشنهادی در Python / MATLAB / ابزار شبیه‌سازی', done: false, notes: '' },
+        { id: 'ps_4', title: '۴. استخراج نتایج، اعتبارسنجی و نمودارها', desc: 'مقایسه عددی با روش‌های پایه و تولید جداول و نمودارهای تمیز', done: false, notes: '' },
+        { id: 'ps_5', title: '۵. نگارش علمی انگلیسی و ساختاردهی', desc: 'تکمیل Abstract، Introduction، Methodology، Results و Conclusion', done: false, notes: '' },
+        { id: 'ps_6', title: '۶. ویرایش نهایی، سابمیت و پاسخ داوران', desc: 'فرمت‌بندی طبق قالب ژورنال/کنفرانس و ارسال نهایی', done: false, notes: '' }
+      ],
+      refs: [],
       updatedAt: 0
     };
 
     const DEFAULT_STATE = {
-      version: 3,
+      version: 4,
       updatedAt: 0,
       vision: { ...DEFAULT_VISION },
+      dayReset: { ...DEFAULT_DAY_RESET },
+      paper: structuredClone(DEFAULT_PAPER),
       goals: [],
       courseTags: [
         { id: 'tag_1', name: 'مقاومت مصالح 1', updatedAt: 1, deleted: false },
@@ -1025,7 +1225,10 @@
         { id: 'tag_5', name: 'محاسبات عددی', updatedAt: 1, deleted: false },
         { id: 'tag_6', name: 'هوش مصنوعی', updatedAt: 1, deleted: false },
         { id: 'tag_7', name: 'دانش خانواده', updatedAt: 1, deleted: false },
-        { id: 'tag_8', name: 'شخصی و عمومی', updatedAt: 1, deleted: false }
+        { id: 'tag_8', name: 'قطعات و مکانیزم‌ها', updatedAt: 1, deleted: false },
+        { id: 'tag_9', name: 'زبان انگلیسی', updatedAt: 1, deleted: false },
+        { id: 'tag_10', name: 'پژوهش و مقاله', updatedAt: 1, deleted: false },
+        { id: 'tag_11', name: 'شخصی و عمومی', updatedAt: 1, deleted: false }
       ],
       timeBlocks: [
         { id: 'blk_1', label: 'برنامه ثابت روزانه (خارج از خانه)', start: '20:00', end: '24:00', updatedAt: 1, deleted: false }
@@ -1086,8 +1289,17 @@
 
     function migrateState(raw) {
       const merged = { ...structuredClone(DEFAULT_STATE), ...(raw || {}) };
-      merged.version = 3;
+      merged.version = 4;
       merged.vision = { ...DEFAULT_VISION, ...(raw?.vision || {}) };
+      merged.dayReset = { ...DEFAULT_DAY_RESET, ...(raw?.dayReset || {}) };
+      const rawPaper = raw?.paper || {};
+      merged.paper = {
+        ...structuredClone(DEFAULT_PAPER),
+        ...rawPaper,
+        stages: Array.isArray(rawPaper.stages) && rawPaper.stages.length ? rawPaper.stages : structuredClone(DEFAULT_PAPER.stages),
+        refs: Array.isArray(rawPaper.refs) ? rawPaper.refs : []
+      };
+
       const ensureIds = (arr, prefix) => (arr || []).map((item, i) => ({
         ...item,
         id: item.id || `${prefix}_${i + 1}`,
@@ -1107,6 +1319,7 @@
       merged.notes = ensureIds(merged.notes, 'nt');
       merged.goals = ensureIds(merged.goals, 'gl').map(g => ({
         ...g,
+        status: g.status || 'active',
         milestones: Array.isArray(g.milestones) ? g.milestones : []
       }));
       merged.habitLogs = normalizeHabitLogs(merged.habitLogs);
@@ -1116,6 +1329,7 @@
     let state = structuredClone(DEFAULT_STATE);
     let localPhotos = [];
     let taskFilter = 'open';
+    let goalStatusFilter = 'all';
     let showAllWeekClasses = false;
     let activeVaultTag = 'همه';
     let activeLightboxPhotoId = null;
@@ -1217,7 +1431,14 @@
       if (target) target.classList.add('active');
       document.querySelectorAll('[data-tab]').forEach(b => b.classList.toggle('active', b.dataset.tab === tabId));
       if (tabId === 'finance') { renderFinance(); renderCharts(); }
-      if (tabId === 'goals') { renderGoals(); }
+      if (tabId === 'goals') { renderGoals(); renderDayReset(); renderPaperPipeline(); }
+    }
+
+    function switchGoalsSub(subId) {
+      document.querySelectorAll('#tab-goals .sub-view').forEach(el => el.classList.remove('active'));
+      const target = document.getElementById('gsub-' + subId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('[data-gsub]').forEach(b => b.classList.toggle('active', b.dataset.gsub === subId));
     }
 
     function showToast(msg) {
@@ -1226,6 +1447,18 @@
       t.textContent = msg; t.classList.add('show');
       clearTimeout(t._timer);
       t._timer = setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    async function copyToClipboard(text, successMsg) {
+      try {
+        await navigator.clipboard.writeText(text);
+        showToast(successMsg || '✅ در کلیپ‌بورد کپی شد');
+      } catch {
+        const ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        document.execCommand('copy'); document.body.removeChild(ta);
+        showToast(successMsg || '✅ کپی شد');
+      }
     }
 
     function initCourseSelects() {
@@ -1239,11 +1472,12 @@
 
     /* ========= 5. COMMAND CENTER, PATTERN INTERRUPT & TODAY ========= */
     const INTERRUPT_QUESTIONS = [
-      'همین الان دقیقاً در حال انجام چه کاری هستی؟ آیا این کار تو را به «ویژن» نزدیک می‌کند یا به «آنتی‌ویژن»؟',
-      'در ۲ ساعت گذشته از کدام کار مهم و واقعی فرار کرده‌ای و چرا؟',
-      'اگر ۵ سال آینده دقیقاً تکرار همین امروز باشد، به چه نقطه‌ای می‌رسی؟',
-      'کوچک‌ترین اقدام ۱۵ دقیقه‌ای که همین الان می‌توانی بدون بهانه انجام دهی چیست؟',
-      'سطح انرژی ذهنی‌ات چطور است و بزرگ‌ترین عامل حواس‌پرتی امروز چه بوده؟'
+      'با کاری که الان می‌کنم، از روبه‌رو شدن با چه چیزی فرار می‌کنم؟',
+      'اگر از دو ساعت گذشته‌ام فیلم گرفته بودند، بیننده فکر می‌کرد دنبال چه زندگی‌ای هستم؟',
+      'این ساعت‌ها مرا به زندگی دلخواهم نزدیک کرد یا به همانی که از آن بیزارم؟',
+      'مهم‌ترین چیزی که وانمود می‌کنم برایم مهم نیست، چیست؟',
+      'امروز کدام کارها را فقط برای حفظ ظاهر کردم و کدام را واقعاً دلم می‌خواست؟',
+      'امروز کی بیشتر از همه حس زنده بودن داشتم و کی حس خاموشی؟'
     ];
     let interruptIdx = 0;
 
@@ -1257,9 +1491,7 @@
       interruptIdx = (interruptIdx + 1) % INTERRUPT_QUESTIONS.length;
       document.getElementById('interruptQuestion').textContent = INTERRUPT_QUESTIONS[interruptIdx];
     }
-    function closeInterruptModal() {
-      document.getElementById('interruptModal').classList.remove('open');
-    }
+    function closeInterruptModal() { document.getElementById('interruptModal').classList.remove('open'); }
     async function saveInterruptNote() {
       const ans = document.getElementById('interruptAnswer').value.trim();
       if (!ans) return showToast('پاسخ کوتاه خودت را بنویس');
@@ -1295,7 +1527,7 @@
       if (!bossEl || !leversEl) return;
 
       const v = state.vision || DEFAULT_VISION;
-      bossEl.textContent = (v.bossFight || '').trim() || 'هنوز ثبت نشده — از تب «اهداف و ریست» تعریف کن';
+      bossEl.textContent = (v.bossFight || '').trim() || 'هنوز ثبت نشده — از تب «اهداف، ریست و مقاله» تعریف کن';
 
       const leverLines = String(v.dailyLevers || '').split('\n').map(s => s.trim()).filter(Boolean);
       leversEl.innerHTML = leverLines.length
@@ -1407,11 +1639,9 @@
 
         let dailyPomos = 0;
         let quotaText = '';
-        if (d < 0) {
-          quotaText = 'برگزار شده';
-        } else if (remHrs <= 0.05) {
-          quotaText = '✅ هدف مطالعه تکمیل شد';
-        } else if (d === 0) {
+        if (d < 0) quotaText = 'برگزار شده';
+        else if (remHrs <= 0.05) quotaText = '✅ هدف مطالعه تکمیل شد';
+        else if (d === 0) {
           dailyPomos = Math.ceil((remHrs * 60) / 25);
           totalDailyHrs += remHrs;
           quotaText = `🔥 مرور نهایی: ${dailyPomos} پومودورو`;
@@ -1512,7 +1742,7 @@
                        t.priority === 'med' ? '<span class="badge b-med">متوسط</span>' : '<span class="badge b-low">عادی</span>';
 
         const cleanDate = (t.date || '').trim();
-        let dateBadge = `<span class="badge" style="background:rgba(129,140,248,.16); color:var(--indigo);">♾️ باز</span>`;
+        let dateBadge = `<span class="badge b-indigo">♾️ باز</span>`;
         if (cleanDate) {
           if (t.done) {
             dateBadge = `<span>📅 ${escapeHTML(cleanDate)}</span>`;
@@ -1550,16 +1780,13 @@
       const deadline = dateEl.value.trim().replace(/-/g, '/');
 
       state.tasks.unshift({
-        id: uid(), title,
-        date: deadline,
+        id: uid(), title, date: deadline,
         category: document.getElementById('taskCat').value,
         priority: document.getElementById('taskPrio').value,
         done: false, updatedAt: Date.now(), deleted: false
       });
-      titleEl.value = '';
-      dateEl.value = '';
-      await saveState();
-      renderTasks();
+      titleEl.value = ''; dateEl.value = '';
+      await saveState(); renderTasks();
       showToast(deadline ? `تسک با ددلاین ${deadline} ثبت شد` : 'تسک باز (بدون ددلاین) ثبت شد');
     }
 
@@ -1584,10 +1811,7 @@
         document.getElementById('editTaskDate').value = getShamsiString();
       }
     }
-    function closeEditTask() {
-      editingTaskId = null;
-      document.getElementById('editTaskModal').classList.remove('open');
-    }
+    function closeEditTask() { editingTaskId = null; document.getElementById('editTaskModal').classList.remove('open'); }
     async function saveEditedTask() {
       const t = state.tasks.find(x => x.id === editingTaskId);
       if (!t) return;
@@ -1599,10 +1823,7 @@
       t.category = document.getElementById('editTaskCat').value;
       t.priority = document.getElementById('editTaskPrio').value;
       t.updatedAt = Date.now();
-      await saveState();
-      renderTasks();
-      closeEditTask();
-      showToast('✅ تسک ویرایش شد');
+      await saveState(); renderTasks(); closeEditTask(); showToast('✅ تسک ویرایش شد');
     }
 
     async function toggleTask(id) {
@@ -1611,21 +1832,24 @@
       t.done = !t.done;
       t.completedAt = t.done ? Date.now() : null;
       t.updatedAt = Date.now();
-      await saveState();
-      renderTasks();
-      renderCommandCenter();
+      await saveState(); renderTasks(); renderCommandCenter();
     }
 
     async function deleteTask(id) {
       const t = state.tasks.find(x => x.id === id);
       if (!t) return;
       t.deleted = true; t.updatedAt = Date.now();
-      await saveState();
-      renderTasks();
-      renderCommandCenter();
+      await saveState(); renderTasks(); renderCommandCenter();
     }
 
-    /* ========= 5.5. GOALS & DAY RESET ========= */
+    /* ========= 5.5. VISION, GOALS, DAY RESET WIZARD & RESEARCH PIPELINE ========= */
+    function setGoalStatusFilter(f, btn) {
+      goalStatusFilter = f;
+      btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      renderGoals();
+    }
+
     function renderGoals() {
       const v = state.vision || DEFAULT_VISION;
       const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
@@ -1640,17 +1864,28 @@
       const badge = document.getElementById('goalsCountBadge');
       if (!box) return;
       const activeGoals = (state.goals || []).filter(g => !g.deleted);
-      if (badge) badge.textContent = `${activeGoals.length} هدف فعال`;
+      if (badge) badge.textContent = `${activeGoals.length} هدف`;
 
-      if (!activeGoals.length) {
-        box.innerHTML = `<div class="item-row"><div class="item-meta">هنوز هدفی تعریف نشده است. اولین هدف کلان خود را با فرمول «اگر... آنگاه...» ثبت کن.</div></div>`;
+      const filtered = goalStatusFilter === 'all'
+        ? activeGoals
+        : activeGoals.filter(g => (g.status || 'active') === goalStatusFilter);
+
+      if (!filtered.length) {
+        box.innerHTML = `<div class="item-row"><div class="item-meta">هدفی در این فیلتر ثبت نشده است. می‌توانی دکمه «✨ بارگذاری ۶ مسیر اصلی من» را بزنی یا هدف جدید بسازی.</div></div>`;
         return;
       }
 
-      box.innerHTML = activeGoals.map(g => {
+      const statusMeta = {
+        active: { label: '🔥 فعال', cls: 'b-high' },
+        maintain: { label: '🛡️ نگهداری', cls: 'b-low' },
+        queued: { label: '⏳ در صف', cls: 'b-med' }
+      };
+
+      box.innerHTML = filtered.map(g => {
         const ms = g.milestones || [];
         const doneMs = ms.filter(m => m.done).length;
         const pct = ms.length ? Math.round((doneMs / ms.length) * 100) : 0;
+        const st = statusMeta[g.status || 'active'] || statusMeta.active;
 
         const msHtml = ms.map(m => `
           <div class="item-row ${m.done ? 'done' : ''}" style="padding:7px 10px;">
@@ -1670,12 +1905,13 @@
               <div>
                 <div class="item-title" style="font-size:15px;">🎯 ${escapeHTML(g.title)}</div>
                 <div class="item-meta">
+                  <span class="badge ${st.cls}" style="cursor:pointer;" onclick="cycleGoalStatus('${g.id}')" title="کلیک برای تغییر وضعیت (فعال / نگهداری / در صف)">${st.label}</span>
                   <span class="badge b-cyan">${escapeHTML(g.category || 'شخصی')}</span>
                   ${g.deadline ? `<span>⏰ ددلاین: ${escapeHTML(g.deadline)}</span>` : ''}
                   <span>📊 پیشرفت: ${pct}% (${doneMs}/${ms.length})</span>
                 </div>
               </div>
-              <button class="btn btn-danger btn-sm" onclick="deleteGoal('${g.id}')">🗑️ حذف هدف</button>
+              <button class="btn btn-danger btn-sm" onclick="deleteGoal('${g.id}')">🗑️ حذف</button>
             </div>
 
             ${(g.ifThen || g.firstStep) ? `
@@ -1714,6 +1950,24 @@
       showToast('🧭 برگه شش‌خانه ذخیره و در اتاق فرمان به‌روزرسانی شد');
     }
 
+    function copyWeeklyReviewPrompt() {
+      const v = state.vision || DEFAULT_VISION;
+      const doneWeek = state.tasks
+        .filter(t => !t.deleted && t.done && t.completedAt && (Date.now() - t.completedAt) <= 7 * 86400000)
+        .map(t => '- ' + t.title).join('\n') || '- موردی ثبت نشده';
+      const txt =
+        `این برگهٔ شش‌خانهٔ من است:\n` +
+        `ضدچشم‌انداز: ${v.antiVision || '-'}\n` +
+        `چشم‌انداز: ${v.vision || '-'}\n` +
+        `هدف یک‌ساله: ${v.yearMission || '-'}\n` +
+        `پروژه یک‌ماهه (غول مرحله): ${v.bossFight || '-'}\n` +
+        `اهرم‌های روزانه: ${v.dailyLevers || '-'}\n` +
+        `محدودیت‌ها: ${v.rules || '-'}\n\n` +
+        `این هفته این کارها را انجام دادم:\n${doneWeek}\n\n` +
+        `بی‌تعارف بگو کجا از چشم‌اندازم دور شده‌ام و اگر هفتهٔ بعد فقط یک چیز را عوض کنم، کدام باشد.`;
+      copyToClipboard(txt, '📋 پرامپت بازبینی هفتگی کپی شد');
+    }
+
     async function addGoal() {
       const titleEl = document.getElementById('goalTitle');
       const title = titleEl.value.trim();
@@ -1722,6 +1976,7 @@
       state.goals.unshift({
         id: 'gl_' + uid(),
         title,
+        status: document.getElementById('goalStatus').value || 'active',
         category: document.getElementById('goalCat').value,
         deadline: document.getElementById('goalDeadline').value.trim().replace(/-/g, '/'),
         ifThen: document.getElementById('goalIfThen').value.trim(),
@@ -1734,19 +1989,90 @@
       document.getElementById('goalDeadline').value = '';
       document.getElementById('goalIfThen').value = '';
       document.getElementById('goalFirstStep').value = '';
-      await saveState();
-      renderGoals();
-      showToast('🎯 هدف کلان اضافه شد');
+      await saveState(); renderGoals(); showToast('🎯 هدف کلان اضافه شد');
+    }
+
+    async function cycleGoalStatus(id) {
+      const g = (state.goals || []).find(x => x.id === id);
+      if (!g) return;
+      const order = ['active', 'maintain', 'queued'];
+      const next = order[(order.indexOf(g.status || 'active') + 1) % order.length];
+      g.status = next; g.updatedAt = Date.now();
+      await saveState(); renderGoals();
+    }
+
+    async function seedSixRoadmapGoals() {
+      if (!state.goals) state.goals = [];
+      const existingTitles = state.goals.filter(g => !g.deleted).map(g => g.title);
+      const templates = [
+        {
+          title: 'تسلط کامل بر دروس ترم ۳ مهندسی مکانیک',
+          status: 'active', category: 'دانشگاه', deadline: '1405/10/30',
+          ifThen: 'اگر صبح ساعت ۰۸:۰۰ شد (یا بعد از کلاس)، آنگاه حداقل ۲ پومودورو سهمیه دروس امتحانی را اجرا می‌کنم.',
+          firstStep: 'باز کردن جزوه دینامیک یا مقاومت مصالح و حل ۲ تمرین کلیدی بدون گوشی',
+          milestones: ['جمع‌بندی و حل تمرین‌های دینامیک', 'تسلط بر مقاومت مصالح ۱', 'جمع‌بندی ترمودینامیک ۱', 'تمرین ریاضی مهندسی و محاسبات عددی']
+        },
+        {
+          title: 'نگارش و سابمیت مقاله پژوهشی تا پایان کارشناسی',
+          status: 'maintain', category: 'پژوهش', deadline: '',
+          ifThen: 'اگر پنج‌شنبه بعدازظهر شد، آنگاه ۶۰ دقیقه روی مرور ادبیات و پیشبرد پایپ‌لاین مقاله کار می‌کنم.',
+          firstStep: 'دانلود و خلاصه‌برداری ۱ مقاله مرتبط و ثبت یافته کلیدی در پایپ‌لاین مقاله',
+          milestones: ['تعیین حوزه دقیق و استاد راهنما', 'مطالعه و ثبت خلاصه ۱۰ مقاله مرجع', 'پیاده‌سازی مدل یا شبیه‌سازی اولیه', 'نگارش پیش‌نویس و سابمیت نهایی']
+        },
+        {
+          title: 'تسلط کاربردی و تخصصی بر زبان انگلیسی',
+          status: 'active', category: 'زبان', deadline: '',
+          ifThen: 'اگر ساعت ۱۹:۰۰ شد، آنگاه ۳۰ دقیقه تمرین زبان انگلیسی و ارسال پیام EN: به ربات انجام می‌دهم.',
+          firstStep: 'ارسال ۳ جمله تخصصی با پیشوند EN: به ربات تلگرام و ذخیره لغات جدید',
+          milestones: ['خواندن روان متون مهندسی و مقالات انگلیسی', 'ثبت ۲۰۰ اصطلاح تخصصی مکانیک و مکالمه در دانشنامه', 'رسیدن به مهارت نگارش و مکالمه پیوسته']
+        },
+        {
+          title: 'تسلط مهندسی بر قطعات خودرو و مکانیزم‌های صنعتی',
+          status: 'maintain', category: 'مهندسی و صنعت', deadline: '',
+          ifThen: 'اگر زمان استراحت بین دروس شد، آنگاه به‌جای اسکرول بی‌هدف، یک قطعه را بررسی و کارت مکانیزم آن را ثبت می‌کنم.',
+          firstStep: 'ارسال نام یا عکس یک قطعه (مثلاً گیربکس یا توربوشارژر) با دستور «قطعه:» به ربات',
+          milestones: ['مجموعه قوای محرکه و انتقال قدرت خودرو (موتور، گیربکس، دیفرانسیل)', 'سیستم‌های تعلیق، فرمان و ترمز', 'قطعات صنعتی پرکاربرد (یاتاقان، پمپ، شیر هیدرولیک، کوپلینگ)']
+        },
+        {
+          title: 'یادگیری زبان عربی',
+          status: 'queued', category: 'زبان', deadline: '',
+          ifThen: 'پس از تثبیت روتین انگلیسی، روزانه ۲۰ دقیقه تمرین مکالمه و واژگان با پیشوند AR: انجام می‌دهم.',
+          firstStep: 'انتخاب منبع پایه مکالمه عربی و ثبت ۱۰ عبارت پرکاربرد در دانشنامه',
+          milestones: ['تسلط بر مکالمه پایه و عبارات روزمره', 'درک شنیداری و خواندن متون عمومی']
+        },
+        {
+          title: 'یادگیری زبان چینی (ماندارین)',
+          status: 'queued', category: 'زبان', deadline: '',
+          ifThen: 'در فاز بعد، روزانه ۱۵ دقیقه پینیین، تلفظ و واژگان پایه صنعتی را با پیشوند CN: تمرین می‌کنم.',
+          firstStep: 'آشنایی با سیستم آوایی Pinyin و ۴ لحن اصلی زبان چینی',
+          milestones: ['یادگیری Pinyin و ۲۰۰ واژه پایه (HSK 1)', 'آشنایی با اصطلاحات فنی و تجاری صنعت مکانیک']
+        }
+      ];
+
+      let added = 0;
+      templates.forEach(t => {
+        if (existingTitles.some(ex => ex.includes(t.title.slice(0, 14)))) return;
+        state.goals.push({
+          id: 'gl_' + uid(),
+          title: t.title, status: t.status, category: t.category, deadline: t.deadline,
+          ifThen: t.ifThen, firstStep: t.firstStep,
+          milestones: t.milestones.map(m => ({ id: 'ms_' + uid(), text: m, done: false })),
+          updatedAt: Date.now(), deleted: false
+        });
+        added++;
+      });
+
+      if (!added) return showToast('این مسیرها قبلاً در لیست اهداف تو ثبت شده‌اند');
+      await saveState(); renderGoals();
+      showToast(`✨ ${added} مسیر هدف پیشنهادی اضافه شد (قابل ویرایش و تغییر وضعیت)`);
     }
 
     async function deleteGoal(id) {
       const g = (state.goals || []).find(x => x.id === id);
       if (!g) return;
       g.deleted = true; g.updatedAt = Date.now();
-      await saveState();
-      renderGoals();
+      await saveState(); renderGoals();
     }
-
     async function addMilestone(goalId) {
       const inp = document.getElementById('msInput_' + goalId);
       const text = (inp?.value || '').trim();
@@ -1757,64 +2083,208 @@
       g.milestones.push({ id: 'ms_' + uid(), text, done: false });
       g.updatedAt = Date.now();
       inp.value = '';
-      await saveState();
-      renderGoals();
+      await saveState(); renderGoals();
     }
-
     async function toggleMilestone(goalId, msId) {
       const g = (state.goals || []).find(x => x.id === goalId);
       const m = g?.milestones?.find(x => x.id === msId);
       if (!m) return;
-      m.done = !m.done;
-      g.updatedAt = Date.now();
-      await saveState();
-      renderGoals();
+      m.done = !m.done; g.updatedAt = Date.now();
+      await saveState(); renderGoals();
     }
-
     async function deleteMilestone(goalId, msId) {
       const g = (state.goals || []).find(x => x.id === goalId);
       if (!g) return;
       g.milestones = (g.milestones || []).filter(x => x.id !== msId);
       g.updatedAt = Date.now();
-      await saveState();
-      renderGoals();
+      await saveState(); renderGoals();
     }
-
     async function sendMilestoneToToday(goalId, msId) {
       const g = (state.goals || []).find(x => x.id === goalId);
       const m = g?.milestones?.find(x => x.id === msId);
       if (!g || !m) return;
       state.tasks.unshift({
-        id: uid(),
-        title: `🎯 ${m.text} (${g.title})`,
-        date: getShamsiString(),
-        category: g.category || 'شخصی',
-        priority: 'high',
-        done: false,
-        updatedAt: Date.now(),
-        deleted: false
+        id: uid(), title: `🎯 ${m.text} (${g.title})`,
+        date: getShamsiString(), category: g.category || 'شخصی', priority: 'high',
+        done: false, updatedAt: Date.now(), deleted: false
       });
-      await saveState();
-      renderTasks();
-      showToast('📌 گام به تسک‌های امروز اضافه شد');
+      await saveState(); renderTasks(); showToast('📌 گام به تسک‌های امروز اضافه شد');
     }
-
     async function sendFirstStepToToday(goalId) {
       const g = (state.goals || []).find(x => x.id === goalId);
       if (!g || !g.firstStep) return;
       state.tasks.unshift({
-        id: uid(),
-        title: `⚡ شروع ۱۵ دقیقه‌ای: ${g.firstStep} (${g.title})`,
-        date: getShamsiString(),
-        category: g.category || 'شخصی',
-        priority: 'high',
-        done: false,
-        updatedAt: Date.now(),
-        deleted: false
+        id: uid(), title: `⚡ شروع ۱۵ دقیقه‌ای: ${g.firstStep} (${g.title})`,
+        date: getShamsiString(), category: g.category || 'شخصی', priority: 'high',
+        done: false, updatedAt: Date.now(), deleted: false
       });
+      await saveState(); renderTasks(); showToast('⚡ اقدام ۱۵ دقیقه‌ای به تسک امروز ارسال شد');
+    }
+
+    /* --- RESEARCH PAPER PIPELINE --- */
+    function renderPaperPipeline() {
+      const p = state.paper || structuredClone(DEFAULT_PAPER);
+      const setV = (id, v) => { const el = document.getElementById(id); if (el) el.value = v || ''; };
+      setV('paperTopic', p.topic);
+      setV('paperAdvisor', p.advisor);
+      setV('paperVenue', p.venue);
+
+      const stages = p.stages || [];
+      const doneCnt = stages.filter(s => s.done).length;
+      const pct = stages.length ? Math.round((doneCnt / stages.length) * 100) : 0;
+      const pb = document.getElementById('paperProgressBadge');
+      const pf = document.getElementById('paperProgressFill');
+      if (pb) pb.textContent = `${pct}% (${doneCnt}/${stages.length})`;
+      if (pf) pf.style.width = `${pct}%`;
+
+      const sBox = document.getElementById('paperStagesContainer');
+      if (sBox) {
+        sBox.innerHTML = stages.map(s => `
+          <div class="stage-card ${s.done ? 'done' : ''}">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px;">
+              <div class="item-left">
+                <button class="check-btn ${s.done ? 'checked' : ''}" onclick="togglePaperStage('${s.id}')">${s.done ? '✓' : ''}</button>
+                <div>
+                  <div class="item-title">${escapeHTML(s.title)}</div>
+                  <div class="item-meta">${escapeHTML(s.desc)}</div>
+                </div>
+              </div>
+              <button class="btn btn-ghost btn-sm" onclick="sendPaperStageToToday('${s.id}')" title="ارسال این مرحله به تسک امروز">📌</button>
+            </div>
+            <input value="${escapeHTML(s.notes || '')}" placeholder="یادداشت پیشرفت یا گام بعدی این مرحله..." onchange="updatePaperStageNote('${s.id}', this.value)" style="font-size:12px; padding:7px 10px;" />
+          </div>`).join('');
+      }
+
+      const refs = p.refs || [];
+      const rc = document.getElementById('paperRefsCount');
+      if (rc) rc.textContent = `${refs.length} مقاله`;
+      const rBox = document.getElementById('paperRefsContainer');
+      if (rBox) {
+        rBox.innerHTML = refs.map(r => `
+          <div class="item-row">
+            <div style="min-width:0;">
+              <div class="item-title">📑 ${escapeHTML(r.title)}</div>
+              <div class="item-meta"><span>📅 ${r.date || '-'}</span><span>💡 ${escapeHTML(r.keyFinding || '-')}</span></div>
+            </div>
+            <button class="btn btn-danger btn-sm" onclick="deletePaperRef('${r.id}')">✕</button>
+          </div>`).join('') || `<div class="item-row"><div class="item-meta">هنوز مقاله مرجعی ثبت نشده است.</div></div>`;
+      }
+    }
+
+    async function savePaperMeta() {
+      if (!state.paper) state.paper = structuredClone(DEFAULT_PAPER);
+      state.paper.topic = document.getElementById('paperTopic').value.trim();
+      state.paper.advisor = document.getElementById('paperAdvisor').value.trim();
+      state.paper.venue = document.getElementById('paperVenue').value.trim();
+      state.paper.updatedAt = Date.now();
+      await saveState(); showToast('📄 مشخصات پروژه مقاله ذخیره شد');
+    }
+
+    async function togglePaperStage(id) {
+      const s = state.paper?.stages?.find(x => x.id === id);
+      if (!s) return;
+      s.done = !s.done; state.paper.updatedAt = Date.now();
+      await saveState(); renderPaperPipeline();
+    }
+
+    async function updatePaperStageNote(id, val) {
+      const s = state.paper?.stages?.find(x => x.id === id);
+      if (!s) return;
+      s.notes = val.trim(); state.paper.updatedAt = Date.now();
       await saveState();
-      renderTasks();
-      showToast('⚡ اقدام ۱۵ دقیقه‌ای به تسک امروز ارسال شد');
+    }
+
+    async function sendPaperStageToToday(id) {
+      const s = state.paper?.stages?.find(x => x.id === id);
+      if (!s) return;
+      state.tasks.unshift({
+        id: uid(), title: `📄 مقاله — ${s.title}${s.notes ? ': ' + s.notes : ''}`,
+        date: getShamsiString(), category: 'پژوهش', priority: 'high',
+        done: false, updatedAt: Date.now(), deleted: false
+      });
+      await saveState(); renderTasks(); showToast('📌 مرحله مقاله به تسک امروز اضافه شد');
+    }
+
+    async function addPaperRef() {
+      const tEl = document.getElementById('refTitle');
+      const fEl = document.getElementById('refFinding');
+      const title = tEl.value.trim();
+      if (!title) return showToast('عنوان مقاله مرجع را وارد کن');
+      if (!state.paper) state.paper = structuredClone(DEFAULT_PAPER);
+      if (!state.paper.refs) state.paper.refs = [];
+      state.paper.refs.unshift({ id: 'rf_' + uid(), title, keyFinding: fEl.value.trim(), date: getShamsiString() });
+      state.paper.updatedAt = Date.now();
+      tEl.value = ''; fEl.value = '';
+      await saveState(); renderPaperPipeline(); showToast('📑 مقاله مرجع ثبت شد');
+    }
+
+    async function deletePaperRef(id) {
+      if (!state.paper?.refs) return;
+      state.paper.refs = state.paper.refs.filter(r => r.id !== id);
+      state.paper.updatedAt = Date.now();
+      await saveState(); renderPaperPipeline();
+    }
+
+    /* --- DAN KOE DAY RESET WIZARD --- */
+    const DR_KEYS = ['q1','q2','q3','q4','q5','q6','q7','q8','q9','e1','e2','e3','e4','hYear','hMonth','hTomorrow'];
+    function renderDayReset() {
+      const dr = state.dayReset || DEFAULT_DAY_RESET;
+      DR_KEYS.forEach(k => {
+        const el = document.getElementById('dr_' + k);
+        if (el) el.value = dr[k] || '';
+      });
+    }
+
+    async function saveDayReset(silent = false) {
+      const obj = { updatedAt: Date.now() };
+      DR_KEYS.forEach(k => {
+        const el = document.getElementById('dr_' + k);
+        obj[k] = el ? el.value.trim() : '';
+      });
+      state.dayReset = obj;
+      await saveState();
+      if (!silent) showToast('🌅 پاسخ‌های تمرین یک‌روزه ذخیره شد');
+    }
+
+    async function copyDayResetPrompt() {
+      await saveDayReset(true);
+      const dr = state.dayReset || DEFAULT_DAY_RESET;
+      const body = [
+        `۱) نارضایتی عادی‌شده و شکایت‌های تکراری: ${dr.q1 || '-'}`,
+        `۲) قضاوت غریبه از روی رفتارها: ${dr.q2 || '-'}`,
+        `۳) حقیقت ناگفتنی امروز: ${dr.q3 || '-'}`,
+        `۴) سه‌شنبه ۵ و ۱۰ سال بعد بدون تغییر: ${dr.q4 || '-'}`,
+        `۵) حسرت آخر عمر در مسیر امن: ${dr.q5 || '-'}`,
+        `۶) باور محدودکننده و دلیل پنهان تغییر نکردن: ${dr.q6 || '-'}`,
+        `۷) سه‌شنبه ایده‌آل ۳ سال بعد: ${dr.q7 || '-'}`,
+        `۸) باور هویتی لازم: ${dr.q8 || '-'}`,
+        `۹) یک کار قطعی این هفته: ${dr.q9 || '-'}`
+      ].join('\n');
+      const prompt =
+        `این جواب‌های من به تمرین یک‌روزهٔ تغییر زندگی است. بی‌تعارف و بدون دلداری، سه الگوی تکراری را که در آن‌ها می‌بینی بگو، برای هرکدام یک جمله از خودم شاهد بیاور، سپس نسخه فشرده ضدچشم‌انداز، چشم‌انداز و پروژه ۱ ماهه‌ام را پیشنهاد بده:\n\n${body}`;
+      copyToClipboard(prompt, '📋 پرامپت کشف الگوها کپی شد — در تلگرام یا Gemini پیست کن');
+    }
+
+    async function applyResetToVision() {
+      await saveDayReset(true);
+      const dr = state.dayReset || DEFAULT_DAY_RESET;
+      if (!dr.e3 && !dr.e4 && !dr.hYear && !dr.hMonth && !dr.hTomorrow) {
+        return showToast('ابتدا بخش «جمع‌بندی شب» را پر کن');
+      }
+      state.vision = {
+        ...state.vision,
+        antiVision: dr.e3 || state.vision.antiVision,
+        vision: dr.e4 || state.vision.vision,
+        yearMission: dr.hYear || state.vision.yearMission,
+        bossFight: dr.hMonth || state.vision.bossFight,
+        dailyLevers: dr.hTomorrow || state.vision.dailyLevers,
+        updatedAt: Date.now()
+      };
+      await saveState();
+      renderGoals();
+      renderCommandCenter();
+      switchGoalsSub('vision');
+      showToast('⚡ جمع‌بندی تمرین به برگه شش‌خانه و اتاق فرمان منتقل شد');
     }
 
     /* ========= 6. HABITS & POMODORO ========= */
@@ -1852,9 +2322,7 @@
       if (!state.habitLogs[today]) state.habitLogs[today] = {};
       const curr = isHabitDoneOn(today, id);
       state.habitLogs[today][id] = { done: !curr, updatedAt: Date.now() };
-      await saveState();
-      renderHabits();
-      renderCommandCenter();
+      await saveState(); renderHabits(); renderCommandCenter();
     }
 
     async function addHabit() {
@@ -1863,16 +2331,13 @@
       if (!name) return;
       state.habits.push({ id: uid(), name, updatedAt: Date.now(), deleted: false });
       inp.value = '';
-      await saveState();
-      renderHabits();
+      await saveState(); renderHabits();
     }
 
     async function deleteHabit(id) {
       const h = state.habits.find(x => x.id === id);
       if (h) { h.deleted = true; h.updatedAt = Date.now(); }
-      await saveState();
-      renderHabits();
-      renderCommandCenter();
+      await saveState(); renderHabits(); renderCommandCenter();
     }
 
     let pomoMinutes = 25, pomoSecondsLeft = 1500, pomoInterval = null;
@@ -1919,19 +2384,13 @@
     async function recordPomo(mins) {
       const course = document.getElementById('pomoCourse')?.value || 'عمومی';
       state.pomodoros.unshift({ id: uid(), date: getShamsiString(), course, minutes: mins, updatedAt: Date.now(), deleted: false });
-      await saveState();
-      renderPomodoros();
-      renderExams();
-      renderCommandCenter();
+      await saveState(); renderPomodoros(); renderExams(); renderCommandCenter();
       showToast(`⏱️ ${mins} دقیقه برای «${course}» ثبت شد (+25 XP)`);
     }
     async function deletePomo(id) {
       const p = state.pomodoros.find(x => x.id === id);
       if (p) { p.deleted = true; p.updatedAt = Date.now(); }
-      await saveState();
-      renderPomodoros();
-      renderExams();
-      renderCommandCenter();
+      await saveState(); renderPomodoros(); renderExams(); renderCommandCenter();
     }
     function renderPomodoros() {
       const box = document.getElementById('pomoHistory');
@@ -1988,8 +2447,7 @@
       localPhotos.unshift(photoObj);
       await dbPut('photos', photoObj);
       state.photoIndex.unshift({ id, tag, title: photoObj.title, date, path: `photos/${id}.jpg`, updatedAt: Date.now(), deleted: false });
-      await saveState();
-      renderVault();
+      await saveState(); renderVault();
     }
 
     async function handlePhotoUpload(e) {
@@ -2093,11 +2551,7 @@
               <div class="item-left">
                 <div style="min-width:0;">
                   <div class="item-title">📄 ${escapeHTML(f.title)}</div>
-                  <div class="item-meta">
-                    <span>🏷️ ${escapeHTML(f.tag)}</span>
-                    <span>📅 ${f.date || '-'}</span>
-                    <span>💾 ${sizeTxt}</span>
-                  </div>
+                  <div class="item-meta"><span>🏷️ ${escapeHTML(f.tag)}</span><span>📅 ${f.date || '-'}</span><span>💾 ${sizeTxt}</span></div>
                 </div>
               </div>
               <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
@@ -2120,20 +2574,11 @@
 
       if (!state.files) state.files = [];
       state.files.unshift({
-        id: 'doc_' + uid(),
-        tag: document.getElementById('fileTag').value,
-        title,
-        fileName: title,
-        sizeKb: 0,
-        driveUrl: url,
-        date: getShamsiString(),
-        updatedAt: Date.now(),
-        deleted: false
+        id: 'doc_' + uid(), tag: document.getElementById('fileTag').value, title, fileName: title,
+        sizeKb: 0, driveUrl: url, date: getShamsiString(), updatedAt: Date.now(), deleted: false
       });
       titleEl.value = ''; urlEl.value = '';
-      await saveState();
-      renderVault();
-      showToast('✅ لینک فایل ثبت شد');
+      await saveState(); renderVault(); showToast('✅ لینک فایل ثبت شد');
     }
 
     async function convertFileToTask(id) {
@@ -2179,7 +2624,7 @@
       await saveState(); closePhotoModal(); renderVault(); showToast('تصویر حذف شد');
     }
 
-    /* ========= 7.5. QUICK NOTES, JOURNAL & SPACED REPETITION ========= */
+    /* ========= 7.5. KNOWLEDGE HUB (MECHANISMS, LANGUAGES, STUDY & JOURNAL) ========= */
     let noteFilter = 'all';
     function setNoteFilter(f, btn) {
       noteFilter = f;
@@ -2188,18 +2633,49 @@
       renderNotes();
     }
 
+    function insertMechTemplate() {
+      document.getElementById('noteKind').value = 'mech';
+      onNoteKindChange();
+      const contentEl = document.getElementById('noteContent');
+      if (!contentEl.value.trim()) {
+        contentEl.value = '🔧 وظیفه:\n\n⚙️ اصول عملکرد:\n\n⚠️ نقاط خرابی رایج:\n\n🇬🇧 اصطلاحات تخصصی:';
+      }
+      document.getElementById('noteTitle').focus();
+    }
+
+    function onNoteKindChange() {
+      const kind = document.getElementById('noteKind').value;
+      const contentEl = document.getElementById('noteContent');
+      if (kind === 'mech' && !contentEl.value.trim()) {
+        contentEl.value = '🔧 وظیفه:\n\n⚙️ اصول عملکرد:\n\n⚠️ نقاط خرابی رایج:\n\n🇬🇧 اصطلاحات تخصصی:';
+      }
+    }
+
     async function addNote() {
+      const kind = document.getElementById('noteKind').value;
       const titleEl = document.getElementById('noteTitle');
       const contentEl = document.getElementById('noteContent');
-      const title = titleEl.value.trim();
+      let title = titleEl.value.trim();
       const content = contentEl.value.trim();
       if (!title && !content) return showToast('عنوان یا متن یادداشت را وارد کن');
+
+      let type = kind;
+      let tag = document.getElementById('noteTag').value || 'شخصی و عمومی';
+      if (kind === 'mech') {
+        type = 'study';
+        tag = 'قطعات و مکانیزم‌ها';
+        if (title && !title.startsWith('⚙️')) title = '⚙️ ' + title;
+      } else if (kind.startsWith('lang_')) {
+        type = 'study';
+        tag = kind === 'lang_en' ? 'زبان انگلیسی' : (kind === 'lang_ar' ? 'زبان عربی' : 'زبان چینی');
+        if (title && !title.startsWith('🌐')) title = '🌐 ' + title;
+      }
 
       if (!state.notes) state.notes = [];
       state.notes.unshift({
         id: 'nt_' + uid(),
-        type: document.getElementById('noteType').value,
-        tag: document.getElementById('noteTag').value || 'شخصی و عمومی',
+        type,
+        tag,
         energy: Number(document.getElementById('noteEnergy').value) || 4,
         title: title || content.slice(0, 38) + (content.length > 38 ? '...' : ''),
         content: content || title,
@@ -2209,31 +2685,23 @@
         updatedAt: Date.now(),
         deleted: false
       });
-      titleEl.value = '';
-      contentEl.value = '';
-      await saveState();
-      renderNotes();
-      renderCommandCenter();
-      showToast('📝 یادداشت ثبت شد (+10 XP)');
+      titleEl.value = ''; contentEl.value = '';
+      await saveState(); renderNotes(); renderCommandCenter();
+      showToast('🧠 در دانشنامه ثبت شد (+10 XP)');
     }
 
     async function togglePinNote(id) {
       const n = (state.notes || []).find(x => x.id === id);
       if (!n) return;
-      n.pinned = !n.pinned;
-      n.updatedAt = Date.now();
-      await saveState();
-      renderNotes();
+      n.pinned = !n.pinned; n.updatedAt = Date.now();
+      await saveState(); renderNotes();
     }
 
     async function deleteNote(id) {
       const n = (state.notes || []).find(x => x.id === id);
       if (!n) return;
-      n.deleted = true;
-      n.updatedAt = Date.now();
-      await saveState();
-      renderNotes();
-      renderCommandCenter();
+      n.deleted = true; n.updatedAt = Date.now();
+      await saveState(); renderNotes(); renderCommandCenter();
       showToast('یادداشت حذف شد');
     }
 
@@ -2245,21 +2713,19 @@
         state.tasks.unshift({
           id: uid(),
           title: `🧠 مرور علمی (روز +${days}): ${n.title} [${n.tag}]`,
-          date: targetDate,
-          category: 'دانشگاه',
+          date: targetDate, category: 'دانشگاه',
           priority: days === 1 ? 'high' : 'med',
-          done: false,
-          updatedAt: Date.now(),
-          deleted: false
+          done: false, updatedAt: Date.now(), deleted: false
         });
       });
-      n.spacedScheduled = true;
-      n.updatedAt = Date.now();
-      await saveState();
-      renderTasks();
-      renderNotes();
+      n.spacedScheduled = true; n.updatedAt = Date.now();
+      await saveState(); renderTasks(); renderNotes();
       showToast('🧠 ۳ جلسه مرور (+۱، +۳ و +۷ روز بعد) در تسک‌ها زمان‌بندی شد');
     }
+
+    function isMechNote(n) { return (n.tag || '').includes('مکانیزم') || (n.tag || '').includes('قطعات'); }
+    function isLangNote(n) { return (n.tag || '').startsWith('زبان'); }
+    function isInterruptNote(n) { return (n.tag || '') === 'وقفه آگاهی'; }
 
     function renderNotes() {
       const box = document.getElementById('notesListContainer');
@@ -2267,14 +2733,27 @@
       const q = (document.getElementById('noteSearch')?.value || '').trim().toLowerCase();
       const active = (state.notes || []).filter(n => !n.deleted);
       const badge = document.getElementById('notesCountBadge');
-      if (badge) badge.textContent = `${active.length} یادداشت`;
+      if (badge) badge.textContent = `${active.length} مورد`;
 
-      let list = noteFilter === 'all' ? active : active.filter(n => n.type === noteFilter);
+      let list = active;
+      if (noteFilter === 'mech') list = active.filter(isMechNote);
+      else if (noteFilter === 'lang') list = active.filter(isLangNote);
+      else if (noteFilter === 'interrupt') list = active.filter(isInterruptNote);
+      else if (noteFilter === 'study') list = active.filter(n => n.type === 'study' && !isMechNote(n) && !isLangNote(n));
+      else if (noteFilter === 'daily') list = active.filter(n => n.type === 'daily' && !isInterruptNote(n));
+      else if (noteFilter === 'idea') list = active.filter(n => n.type === 'idea');
+
       if (q) list = list.filter(n => (n.title + ' ' + n.content + ' ' + n.tag + ' ' + n.date).toLowerCase().includes(q));
       list.sort((a, b) => (Boolean(b.pinned) - Boolean(a.pinned)) || ((b.updatedAt || 0) - (a.updatedAt || 0)));
 
-      const typeLabel = { daily: '📅 ژورنال', study: '📚 درسی', idea: '💡 ایده' };
       box.innerHTML = list.map(n => {
+        const badgeHtml = isMechNote(n) ? `<span class="badge b-med">⚙️ مکانیزم</span>`
+                        : isLangNote(n) ? `<span class="badge b-indigo">🌐 زبان</span>`
+                        : isInterruptNote(n) ? `<span class="badge b-med">⚡ وقفه آگاهی</span>`
+                        : n.type === 'study' ? `<span class="badge b-cyan">📚 درسی</span>`
+                        : n.type === 'idea' ? `<span class="badge b-low">💡 ایده</span>`
+                        : `<span class="badge b-cyan">📅 ژورنال</span>`;
+
         const srBtn = n.type === 'study'
           ? (n.spacedScheduled
               ? `<span class="badge b-low">✅ مرور زمان‌بندی شد</span>`
@@ -2286,7 +2765,7 @@
               <div>
                 <div class="item-title">${n.pinned ? '📌 ' : ''}${escapeHTML(n.title)}</div>
                 <div class="item-meta">
-                  <span class="badge b-cyan">${typeLabel[n.type] || '📝 یادداشت'}</span>
+                  ${badgeHtml}
                   <span>🏷️ ${escapeHTML(n.tag)}</span>
                   <span>📅 ${n.date || '-'}</span>
                   <span>⚡ انرژی: ${n.energy || 4}/5</span>
@@ -2300,7 +2779,7 @@
             </div>
             <div style="font-size:13px; color:var(--text); white-space:pre-wrap; padding-top:4px; border-top:1px solid rgba(148,163,184,.1);">${escapeHTML(n.content)}</div>
           </div>`;
-      }).join('') || `<div class="item-row"><div class="item-meta">هنوز یادداشتی ثبت نشده است.</div></div>`;
+      }).join('') || `<div class="item-row"><div class="item-meta">موردی در این دسته‌بندی یافت نشد.</div></div>`;
     }
 
     /* ========= 8. FINANCE & 84-DAY HEATMAP ========= */
@@ -2429,7 +2908,6 @@
       document.getElementById('mClassName').value = '';
       await saveState(); renderManageLists(); renderClasses();
     }
-
     async function addExamItem() {
       const name = document.getElementById('mExamName').value.trim(), date = document.getElementById('mExamDate').value.trim();
       const targetHours = Math.max(1, Number(document.getElementById('mExamTarget').value) || 20);
@@ -2438,7 +2916,6 @@
       document.getElementById('mExamName').value = '';
       await saveState(); renderManageLists(); renderExams();
     }
-
     async function updateExamTarget(id, val) {
       const ex = state.exams.find(x => x.id === id);
       if (!ex) return;
@@ -2542,9 +3019,9 @@
             state[k] = mergeById(state[k], remote[k]);
           });
           state.habitLogs = mergeHabitLogs(state.habitLogs, remote.habitLogs);
-          if ((remote.vision?.updatedAt || 0) > (state.vision?.updatedAt || 0)) {
-            state.vision = remote.vision;
-          }
+          if ((remote.vision?.updatedAt || 0) > (state.vision?.updatedAt || 0)) state.vision = remote.vision;
+          if ((remote.dayReset?.updatedAt || 0) > (state.dayReset?.updatedAt || 0)) state.dayReset = remote.dayReset;
+          if ((remote.paper?.updatedAt || 0) > (state.paper?.updatedAt || 0)) state.paper = remote.paper;
         } else if (getRes.status !== 404) {
           throw new Error(`خطای دسترسی (${getRes.status})`);
         }
@@ -2575,7 +3052,7 @@
           }
         }
 
-        const putBody = { message: `Life OS v3 Sync ${getShamsiString()}`, content: toBase64UTF8(JSON.stringify(state, null, 2)) };
+        const putBody = { message: `Life OS v4 Sync ${getShamsiString()}`, content: toBase64UTF8(JSON.stringify(state, null, 2)) };
         if (sha) putBody.sha = sha;
         const putRes = await fetch(apiUrl, { method: 'PUT', headers, body: JSON.stringify(putBody) });
         if (putRes.status === 409 && retry < 1) {
@@ -2601,7 +3078,7 @@
     function exportBackup() {
       const blob = new Blob([JSON.stringify({ state, localPhotos }, null, 2)], { type: 'application/json' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob);
-      a.download = `LifeOS-v3-Backup-${getShamsiString().replace(/\//g, '-')}.json`; a.click();
+      a.download = `LifeOS-v4-Backup-${getShamsiString().replace(/\//g, '-')}.json`; a.click();
     }
 
     async function importBackup(e) {
@@ -2625,6 +3102,8 @@
       renderExams();
       renderTasks();
       renderGoals();
+      renderDayReset();
+      renderPaperPipeline();
       renderHabits();
       renderPomodoros();
       renderVault();
