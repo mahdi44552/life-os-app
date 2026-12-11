@@ -1,4 +1,4 @@
-const CACHE_NAME = 'life-os-v3';
+const CACHE_NAME = 'life-os-v4';
 const SHARE_CACHE = 'life-os-share-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
