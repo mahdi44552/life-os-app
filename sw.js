@@ -1,13 +1,21 @@
-const CACHE_NAME = 'life-os-v2';
+const CACHE_NAME = 'life-os-v3';
 const SHARE_CACHE = 'life-os-share-v2';
 const ASSETS = ['./', './index.html', './manifest.json', './icon.svg'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
-      await cache.addAll(ASSETS);
+      await Promise.all(
+        ASSETS.map(async (asset) => {
+          const res = await fetch(new Request(asset, { cache: 'reload' }));
+          if (res.ok) await cache.put(asset, res);
+        })
+      );
       // کش اختیاری فونت آفلاین در صورت وجود در مخزن
-      try { await cache.add('./Vazirmatn.woff2'); } catch (_) {}
+      try {
+        const fontRes = await fetch(new Request('./Vazirmatn.woff2', { cache: 'reload' }));
+        if (fontRes.ok) await cache.put('./Vazirmatn.woff2', fontRes);
+      } catch (_) {}
     })
   );
   self.skipWaiting();
@@ -53,8 +61,14 @@ self.addEventListener('fetch', (e) => {
     return;
   }
 
-  // درخواست‌های API گیت‌هاب هرگز کش نشوند
-  if (url.hostname.includes('api.github.com') || e.request.method !== 'GET') return;
+  // درخواست‌های API گیت‌هاب، متدهای غیر GET و خارج از دامنه اپلیکیشن هرگز کش نشوند
+  if (
+    e.request.method !== 'GET' ||
+    url.origin !== self.location.origin ||
+    url.hostname.includes('api.github.com')
+  ) {
+    return;
+  }
 
   e.respondWith(
     fetch(e.request)
